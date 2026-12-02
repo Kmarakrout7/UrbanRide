@@ -1,0 +1,722 @@
+
+<section class="management-page">
+
+  <!-- En-tete -->
+
+  <header class="page-header">
+
+    <div>
+
+      <span class="eyebrow">
+
+        ADMINISTRATION /
+        {{ isPaiement ? 'PAYMENT SERVICE' : 'PRICING SERVICE' }}
+
+      </span>
+
+      <h1>{{ titre }}</h1>
+
+      <p>
+
+        {{ isPaiement
+
+          ? 'Consultez les paiements générés automatiquement.'
+
+          : 'Configurez les paramètres tarifaires UrbanRide.' }}
+
+      </p>
+
+    </div>
+
+    @if (!isPaiement) {
+
+      <button
+        type="button"
+        class="primary-button"
+        [disabled]="loading() || saving()"
+        (click)="ajouter()">
+
+        <span>+</span>
+
+        {{ isZone ? 'Ajouter une zone' : 'Ajouter un tarif' }}
+
+      </button>
+
+    }
+
+  </header>
+
+  <!-- Indicateur -->
+
+  <div class="summary-card">
+
+    <div class="summary-icon">
+
+      {{ isZone ? '📍' : isTarif ? '💰' : '💳' }}
+
+    </div>
+
+    <div>
+
+      <p>
+
+        {{ isZone
+
+          ? 'Nombre total de zones'
+
+          : isTarif
+
+            ? 'Nombre total de tarifs'
+
+            : 'Nombre total de paiements' }}
+
+      </p>
+
+      <strong>
+
+        {{ loading() ? '—' : total() }}
+
+      </strong>
+
+    </div>
+
+  </div>
+
+  <!-- Information paiements -->
+
+  @if (isPaiement) {
+
+    <div class="info-banner">
+
+      Les paiements sont créés automatiquement
+      après la terminaison d'une course.
+
+      Cette interface est en lecture seule.
+
+    </div>
+
+  }
+
+  <!-- Messages -->
+
+  @if (successMessage()) {
+
+    <div class="alert success" role="status">
+
+      ✓ {{ successMessage() }}
+
+    </div>
+
+  }
+
+  @if (
+    errorMessage()
+    && !formVisible()
+    && deleteId() === null
+  ) {
+
+    <div class="alert error" role="alert">
+
+      {{ errorMessage() }}
+
+    </div>
+
+  }
+
+  @if (isTarif && zonesError() && !formVisible()) {
+
+    <div class="alert error">
+
+      Impossible de charger les zones.
+
+      <button
+        type="button"
+        class="secondary-button"
+        (click)="chargerZones()">
+
+        Réessayer
+
+      </button>
+
+    </div>
+
+  }
+
+  <!-- Tableau -->
+
+  <div class="table-card">
+
+    <div class="table-header">
+
+      <div>
+
+        <h2>
+
+          {{ isZone
+
+            ? 'Liste des zones'
+
+            : isTarif
+
+              ? 'Liste des tarifs'
+
+              : 'Liste des paiements' }}
+
+        </h2>
+
+        <p>{{ total() }} résultat(s)</p>
+
+      </div>
+
+      <button
+        type="button"
+        class="secondary-button"
+        [disabled]="loading() || saving()"
+        (click)="charger()">
+
+        Actualiser
+
+      </button>
+
+    </div>
+
+    @if (loading()) {
+
+      <div class="empty-state">
+
+        <span class="spinner"></span>
+
+        Chargement des données...
+
+      </div>
+
+    } @else if (!lignes().length) {
+
+      <div class="empty-state">
+
+        <h3>
+
+          {{ errorMessage()
+
+            ? 'Impossible de charger les données'
+
+            : 'Aucun enregistrement trouvé' }}
+
+        </h3>
+
+        <p>
+
+          {{ errorMessage()
+
+            ? 'Vérifiez le Backend puis actualisez.'
+
+            : isPaiement
+
+              ? 'Les paiements apparaîtront après les courses terminées.'
+
+              : 'Utilisez le bouton Ajouter pour commencer.' }}
+
+        </p>
+
+      </div>
+
+    } @else {
+
+      <div class="table-scroll">
+
+        <table>
+
+          <thead>
+
+            <tr>
+
+              <th>ID</th>
+
+              @for (champ of champs; track champ.key) {
+
+                <th>{{ champ.label }}</th>
+
+              }
+
+              @if (!isPaiement) {
+
+                <th>Actions</th>
+
+              }
+
+            </tr>
+
+          </thead>
+
+          <tbody>
+
+            @for (ligne of lignes(); track ligne.id) {
+
+              <tr>
+
+                <td class="id-cell">
+
+                  #{{ ligne.id }}
+
+                </td>
+
+                @for (champ of champs; track champ.key) {
+
+                  <td
+                    [class.money-cell]="champ.money"
+                    [class.description-cell]="
+                      champ.key === 'description'
+                    ">
+
+                    @if (champ.key === 'statut') {
+
+                      <span class="payment-status">
+
+                        {{ afficher(ligne, champ) }}
+
+                      </span>
+
+                    } @else {
+
+                      {{ afficher(ligne, champ) }}
+
+                    }
+
+                  </td>
+
+                }
+
+                @if (!isPaiement) {
+
+                  <td>
+
+                    <div class="table-actions">
+
+                      <button
+                        type="button"
+                        class="edit-button"
+                        [disabled]="saving()"
+                        (click)="modifier(ligne)">
+
+                        Modifier
+
+                      </button>
+
+                      <button
+                        type="button"
+                        class="delete-button"
+                        [disabled]="saving()"
+                        (click)="demanderSuppression(ligne.id)">
+
+                        Supprimer
+
+                      </button>
+
+                    </div>
+
+                  </td>
+
+                }
+
+              </tr>
+
+            }
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    }
+
+    <!-- Pagination -->
+
+    <div class="pagination">
+
+      <span>
+
+        {{ lignes().length === 0
+
+          ? 0
+
+          : (page() - 1) * pageSize + 1 }}
+
+        –
+
+        {{ lignes().length === 0
+
+          ? 0
+
+          : (page() - 1) * pageSize + lignes().length }}
+
+        sur {{ total() }}
+
+      </span>
+
+      <div class="pagination-actions">
+
+        <button
+          type="button"
+          class="secondary-button"
+          [disabled]="page() <= 1 || loading() || saving()"
+          (click)="changerPage(page() - 1)">
+
+          Précédent
+
+        </button>
+
+        <strong>
+
+          {{ page() }} / {{ totalPages() || 1 }}
+
+        </strong>
+
+        <button
+          type="button"
+          class="secondary-button"
+          [disabled]="
+            page() >= totalPages()
+            || loading()
+            || saving()
+          "
+          (click)="changerPage(page() + 1)">
+
+          Suivant
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- Modal ajout / modification -->
+
+@if (formVisible()) {
+
+  <div class="modal-overlay">
+
+    <section
+      class="modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="pricing-form-title">
+
+      <header class="modal-header">
+
+        <div>
+
+          <h2 id="pricing-form-title">
+
+            {{ editId() === null
+
+              ? 'Nouvel enregistrement'
+
+              : 'Modifier #' + editId() }}
+
+          </h2>
+
+          <p>
+
+            {{ isZone
+
+              ? 'Informations de la zone'
+
+              : 'Informations du tarif' }}
+
+          </p>
+
+        </div>
+
+        <button
+          type="button"
+          class="close-button"
+          aria-label="Fermer"
+          [disabled]="saving()"
+          (click)="fermerFormulaire()">
+
+          ×
+
+        </button>
+
+      </header>
+
+      @if (isTarif && zonesError()) {
+
+        <div class="alert error">
+
+          {{ zonesError() }}
+
+          <button
+            type="button"
+            class="secondary-button"
+            (click)="chargerZones()">
+
+            Réessayer
+
+          </button>
+
+        </div>
+
+      }
+
+      <form
+        [formGroup]="form"
+        (ngSubmit)="enregistrer()"
+        novalidate>
+
+        <div class="form-grid">
+
+          @for (champ of champs; track champ.key) {
+
+            <div
+              class="form-group"
+              [class.full-width]="
+                champ.key === 'description'
+                || champ.select
+              ">
+
+              <label [for]="champ.key">
+
+                {{ champ.label }}
+
+                @if (!champ.optional) {
+
+                  *
+
+                }
+
+              </label>
+
+              @if (champ.select) {
+
+                <select
+                  [id]="champ.key"
+                  [formControlName]="champ.key">
+
+                  <option value="">
+
+                    {{ zonesLoading()
+
+                      ? 'Chargement...'
+
+                      : 'Sélectionner une zone' }}
+
+                  </option>
+
+                  @for (zone of zones(); track zone.zoneId) {
+
+                    <option [ngValue]="zone.zoneId">
+
+                      {{ zone.nom }} — {{ zone.ville }}
+
+                    </option>
+
+                  }
+
+                </select>
+
+                @if (
+                  !zonesLoading()
+                  && !zonesError()
+                  && !zones().length
+                ) {
+
+                  <small class="field-error">
+
+                    Créez d'abord une zone.
+
+                  </small>
+
+                }
+
+              } @else if (champ.key === 'description') {
+
+                <textarea
+                  [id]="champ.key"
+                  [formControlName]="champ.key"
+                  [attr.maxlength]="champ.maxLength ?? null"
+                  rows="4"
+                  placeholder="Description de la zone">
+                </textarea>
+
+              } @else if (champ.numeric) {
+
+                <input
+                  type="number"
+                  [id]="champ.key"
+                  [formControlName]="champ.key"
+                  min="0"
+                  max="100000"
+                  step="any"
+                  placeholder="0.000">
+
+              } @else {
+
+                <input
+                  type="text"
+                  [id]="champ.key"
+                  [formControlName]="champ.key"
+                  [attr.maxlength]="champ.maxLength ?? null"
+                  [placeholder]="champ.label">
+
+              }
+
+              @if (
+                form.get(champ.key)?.touched
+                && form.get(champ.key)?.invalid
+              ) {
+
+                <small class="field-error">
+
+                  Valeur invalide.
+
+                  @if (champ.numeric) {
+
+                    Le prix doit être compris entre 0 et 100 000.
+
+                  }
+
+                  @if (champ.maxLength) {
+
+                    Maximum {{ champ.maxLength }} caractères.
+
+                  }
+
+                </small>
+
+              }
+
+            </div>
+
+          }
+
+        </div>
+
+        @if (errorMessage()) {
+
+          <div class="alert error" role="alert">
+
+            {{ errorMessage() }}
+
+          </div>
+
+        }
+
+        <footer class="modal-footer">
+
+          <button
+            type="button"
+            class="secondary-button"
+            [disabled]="saving()"
+            (click)="fermerFormulaire()">
+
+            Annuler
+
+          </button>
+
+          <button
+            type="submit"
+            class="primary-button"
+            [disabled]="
+              saving()
+              || (
+                isTarif
+                && (
+                  zonesLoading()
+                  || !!zonesError()
+                  || !zones().length
+                )
+              )
+            ">
+
+            {{ saving()
+
+              ? 'Enregistrement...'
+
+              : 'Enregistrer' }}
+
+          </button>
+
+        </footer>
+
+      </form>
+
+    </section>
+
+  </div>
+
+}
+
+<!-- Confirmation de suppression -->
+
+@if (deleteId() !== null) {
+
+  <div class="modal-overlay">
+
+    <section
+      class="modal confirmation-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="pricing-delete-title">
+
+      <div class="warning-icon">!</div>
+
+      <h2 id="pricing-delete-title">
+
+        Confirmer la suppression
+
+      </h2>
+
+      <p>
+
+        Voulez-vous supprimer l'enregistrement
+        #{{ deleteId() }} ?
+
+        Cette action est définitive.
+
+      </p>
+
+      @if (errorMessage()) {
+
+        <div class="alert error" role="alert">
+
+          {{ errorMessage() }}
+
+        </div>
+
+      }
+
+      <footer class="modal-footer">
+
+        <button
+          type="button"
+          class="secondary-button"
+          [disabled]="saving()"
+          (click)="annulerSuppression()">
+
+          Annuler
+
+        </button>
+
+        <button
+          type="button"
+          class="danger-button"
+          [disabled]="saving()"
+          (click)="confirmerSuppression()">
+
+          {{ saving() ? 'Suppression...' : 'Supprimer' }}
+
+        </button>
+
+      </footer>
+
+    </section>
+
+  </div>
+
+}

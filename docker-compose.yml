@@ -1,0 +1,272 @@
+
+name: urbanride
+
+# ==========================================
+# CONFIGURATION COMMUNE DES API
+# ==========================================
+
+x-api: &api-defaults
+  restart: "on-failure:3"
+  healthcheck:
+    test: ["CMD", "curl", "-fsS", "http://localhost:8080/health"]
+    interval: 10s
+    timeout: 5s
+    retries: 20
+    start_period: 30s
+
+x-api-env: &api-env
+  ASPNETCORE_ENVIRONMENT: Production
+  ASPNETCORE_HTTP_PORTS: "8080"
+  Docker__Enabled: "true"
+  Database__ApplyMigrations: "true"
+
+x-rabbit-env: &rabbit-env
+  RabbitMQ__Host: rabbitmq
+  RabbitMQ__Username: "${RABBITMQ_USER}"
+  RabbitMQ__Password: "${RABBITMQ_PASSWORD}"
+
+services:
+
+  # ==========================================
+  # 1. SQL SERVER
+  # ==========================================
+
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+
+    restart: unless-stopped
+
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Developer
+      MSSQL_SA_PASSWORD: "${SQL_PASSWORD:?SQL_PASSWORD obligatoire}"
+
+    volumes:
+      - sqlserver-data:/var/opt/mssql
+
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "$$MSSQL_SA_PASSWORD" -C -Q "SELECT 1" -b -o /dev/null
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+
+  # ==========================================
+  # 2. RABBITMQ
+  # ==========================================
+
+  rabbitmq:
+    image: rabbitmq:4-management
+
+    restart: unless-stopped
+
+    environment:
+      RABBITMQ_DEFAULT_USER: "${RABBITMQ_USER:?RABBITMQ_USER obligatoire}"
+      RABBITMQ_DEFAULT_PASS: "${RABBITMQ_PASSWORD:?RABBITMQ_PASSWORD obligatoire}"
+
+    ports:
+      - "127.0.0.1:15673:15672"
+
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "check_running"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+
+  # ==========================================
+  # 3. DRIVER SERVICE
+  # ==========================================
+
+  driver:
+    <<: *api-defaults
+
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+      args:
+        PROJECT: DriverService.API
+
+    command: ["DriverService.API.dll"]
+
+    environment:
+      <<: [*api-env, *rabbit-env]
+
+      ConnectionStrings__cnx: "Server=sqlserver,1433;Database=DriverDb;User Id=sa;Password=${SQL_PASSWORD};Encrypt=True;TrustServerCertificate=True;"
+
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+
+      rabbitmq:
+        condition: service_healthy
+
+  # ==========================================
+  # 4. PRICING SERVICE
+  # ==========================================
+
+  pricing:
+    <<: *api-defaults
+
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+      args:
+        PROJECT: PricingService.API
+
+    command: ["PricingService.API.dll"]
+
+    environment:
+      <<: *api-env
+
+      ConnectionStrings__cnx: "Server=sqlserver,1433;Database=PricingDb;User Id=sa;Password=${SQL_PASSWORD};Encrypt=True;TrustServerCertificate=True;"
+
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+
+  # ==========================================
+  # 5. RIDE SERVICE
+  # ==========================================
+
+  ride:
+    <<: *api-defaults
+
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+      args:
+        PROJECT: RideService.API
+
+    command: ["RideService.API.dll"]
+
+    environment:
+      <<: [*api-env, *rabbit-env]
+
+      ConnectionStrings__cnx: "Server=sqlserver,1433;Database=RideDb;User Id=sa;Password=${SQL_PASSWORD};Encrypt=True;TrustServerCertificate=True;"
+
+      Services__PricingService__BaseUrl: "http://pricing:8080/"
+      Services__Driver: "http://driver:8080/"
+
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+
+      rabbitmq:
+        condition: service_healthy
+
+      driver:
+        condition: service_healthy
+
+      pricing:
+        condition: service_healthy
+
+  # ==========================================
+  # 6. PAYMENT SERVICE
+  # ==========================================
+
+  payment:
+    <<: *api-defaults
+
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+      args:
+        PROJECT: PaymentService.API
+
+    command: ["PaymentService.API.dll"]
+
+    environment:
+      <<: [*api-env, *rabbit-env]
+
+      ConnectionStrings__cnx: "Server=sqlserver,1433;Database=PaymentDb;User Id=sa;Password=${SQL_PASSWORD};Encrypt=True;TrustServerCertificate=True;"
+
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+
+      rabbitmq:
+        condition: service_healthy
+
+  # ==========================================
+  # 7. API GATEWAY
+  # ==========================================
+
+  gateway:
+    <<: *api-defaults
+
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+      args:
+        PROJECT: Gateway.API
+
+    command: ["Gateway.API.dll"]
+
+    environment:
+      <<: *api-env
+
+      ConnectionStrings__cnx: "Server=sqlserver,1433;Database=IdentityDb;User Id=sa;Password=${SQL_PASSWORD};Encrypt=True;TrustServerCertificate=True;"
+
+      Jwt__Key: "${JWT_KEY:?JWT_KEY obligatoire}"
+      Jwt__Issuer: UrbanRide
+      Jwt__Audience: UrbanRideClients
+      Jwt__DurationInMinutes: "60"
+
+      SeedUsers__Enabled: "true"
+      SeedUsers__AdminPassword: "${ADMIN_PASSWORD:?ADMIN_PASSWORD obligatoire}"
+      SeedUsers__ConducteurPassword: "${CONDUCTEUR_PASSWORD:?CONDUCTEUR_PASSWORD obligatoire}"
+
+      Services__Driver: "http://driver:8080"
+      Services__Ride: "http://ride:8080"
+
+    volumes:
+      - ./docker/ocelot.Docker.json:/app/ocelot.json:ro
+
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+
+      driver:
+        condition: service_healthy
+
+      pricing:
+        condition: service_healthy
+
+      ride:
+        condition: service_healthy
+
+      payment:
+        condition: service_healthy
+
+  # ==========================================
+  # 8. FRONTEND ANGULAR
+  # ==========================================
+
+  frontend:
+
+    build:
+      context: ./UrbanRide.Frontend
+      dockerfile: Dockerfile
+
+    restart: unless-stopped
+
+    ports:
+      - "127.0.0.1:8088:80"
+
+    depends_on:
+      gateway:
+        condition: service_healthy
+
+# ==========================================
+# VOLUMES PERSISTANTS
+# ==========================================
+
+volumes:
+  sqlserver-data:
+  rabbitmq-data:

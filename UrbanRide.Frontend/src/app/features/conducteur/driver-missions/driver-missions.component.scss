@@ -1,0 +1,223 @@
+
+@use "../../passager/passenger-courses/passenger-courses.component";
+
+// ==========================================
+// Profil conducteur
+// ==========================================
+
+.driver-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.driver-card,
+.availability-card {
+  padding: 24px;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  background: white;
+}
+
+.driver-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+
+  h2 {
+    font-size: 21px;
+    font-weight: 700;
+  }
+
+  p {
+    margin-top: 9px;
+    font-size: 13px;
+    color: #64748b;
+    overflow-wrap: anywhere;
+  }
+}
+
+.driver-avatar {
+  display: grid;
+  place-items: center;
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  background: #d1fae5;
+  color: #047857;
+  font-weight: 800;
+  font-size: 23px;
+  flex-shrink: 0;
+}
+
+// ==========================================
+// Disponibilite
+// ==========================================
+
+.availability-card {
+  display: grid;
+  gap: 18px;
+
+  p {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+}
+
+.availability-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  h2 {
+    margin-top: 10px;
+    color: #64748b;
+    font-size: 25px;
+    font-weight: 800;
+  }
+
+  h2.available-text {
+    color: #047857;
+  }
+}
+
+.toggle-switch {
+  position: relative;
+  width: 56px;
+  height: 30px;
+  flex-shrink: 0;
+  padding: 3px;
+  border: 0;
+  border-radius: 25px;
+  background: #94a3b8;
+  cursor: pointer;
+  transition: background 0.2s;
+
+  span {
+    display: block;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: white;
+    transition: transform 0.2s;
+  }
+
+  &.enabled {
+    background: #059669;
+
+    span {
+      transform: translateX(26px);
+    }
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+// ==========================================
+// Regles de disponibilite
+// ==========================================
+
+.rules {
+  display: grid;
+  gap: 18px;
+  padding: 24px;
+}
+
+.rule {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  span {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    background: #d1fae5;
+    color: #047857;
+    border-radius: 50%;
+    font-weight: 700;
+    font-size: 13px;
+  }
+
+  p {
+    color: #475569;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+}
+
+// ==========================================
+// Actions sur les courses
+// ==========================================
+
+.finish-button {
+  padding: 10px 16px;
+  border: 1px solid #2563eb;
+  border-radius: 8px;
+  background: #2563eb;
+  color: white;
+  font-weight: 600;
+  font-size: 13px;
+
+  &:hover:not(:disabled) {
+    background: #1d4ed8;
+  }
+}
+
+.action-icon {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  background: #d1fae5;
+  color: #047857;
+  font-size: 30px;
+  font-weight: 800;
+}
+
+.confirmation-modal .alert {
+  margin-top: 20px;
+}
+
+// ==========================================
+// Responsive
+// ==========================================
+
+@media (max-width: 1050px) {
+
+  .driver-grid {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+@media (max-width: 520px) {
+
+  .driver-card,
+  .availability-card {
+    padding: 18px;
+  }
+
+  .driver-card {
+    flex-direction: column;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .toggle-switch,
+  .toggle-switch span {
+    transition: none;
+  }
+
+}

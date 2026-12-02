@@ -1,0 +1,591 @@
+{
+    "Routes":  [
+                   {
+                       "UpstreamPathTemplate":  "/api/Conducteur",
+                       "UpstreamHttpMethod":  [
+                                                  "GET",
+                                                  "POST"
+                                              ],
+                       "DownstreamPathTemplate":  "/api/Conducteur",
+                       "DownstreamScheme":  "http",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "driver",
+                                                          "Port":  8080
+                                                      }
+                                                  ],
+                       "AuthenticationOptions":  {
+                                                     "AuthenticationProviderKeys":  [
+                                                                                        "Bearer"
+                                                                                    ]
+                                                 },
+                       "RouteClaimsRequirement":  {
+                                                      "role":  "Admin"
+                                                  }
+                   },
+                   {
+                       "UpstreamPathTemplate":  "/api/Conducteur/{id}",
+                       "UpstreamHttpMethod":  [
+                                                  "GET"
+                                              ],
+                       "DownstreamPathTemplate":  "/api/Conducteur/{id}",
+                       "DownstreamScheme":  "http",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "driver",
+                                                          "Port":  8080
+                                                      }
+                                                  ],
+                       "AuthenticationOptions":  {
+                                                     "AuthenticationProviderKeys":  [
+                                                                                        "Bearer"
+                                                                                    ]
+                                                 },
+                       "RouteClaimsRequirement":  {
+                                                      "lectureConducteur":  "true"
+                                                  }
+                   },
+                   {
+                       "UpstreamPathTemplate":  "/api/Conducteur/{id}",
+                       "UpstreamHttpMethod":  [
+                                                  "PUT",
+                                                  "DELETE"
+                                              ],
+                       "DownstreamPathTemplate":  "/api/Conducteur/{id}",
+                       "DownstreamScheme":  "http",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "driver",
+                                                          "Port":  8080
+                                                      }
+                                                  ],
+                       "AuthenticationOptions":  {
+                                                     "AuthenticationProviderKeys":  [
+                                                                                        "Bearer"
+                                                                                    ]
+                                                 },
+                       "RouteClaimsRequirement":  {
+                                                      "role":  "Admin"
+                                                  }
+                   },
+                   {
+                       "UpstreamPathTemplate":  "/api/Conducteur/disponibles",
+                       "UpstreamHttpMethod":  [
+                                                  "GET"
+                                              ],
+                       "DownstreamPathTemplate":  "/api/Conducteur/disponibles",
+                       "DownstreamScheme":  "http",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "driver",
+                                                          "Port":  8080
+                                                      }
+                                                  ],
+                       "Priority":  2,
+                       "AuthenticationOptions":  {
+                                                     "AuthenticationProviderKeys":  [
+                                                                                        "Bearer"
+                                                                                    ]
+                                                 },
+                       "RouteClaimsRequirement":  {
+                                                      "role":  "Admin"
+                                                  }
+                   },
+                   {
+                       "UpstreamPathTemplate":  "/api/Conducteur/{id}/disponibilite",
+                       "UpstreamHttpMethod":  [
+                                                  "PATCH"
+                                              ],
+                       "DownstreamPathTemplate":  "/api/Conducteur/{id}/disponibilite",
+                       "DownstreamScheme":  "http",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "driver",
+                                                          "Port":  8080
+                                                      }
+                                                  ],
+                       "AuthenticationOptions":  {
+                                                     "AuthenticationProviderKeys":  [
+                                                                                        "Bearer"
+                                                                                    ]
+                                                 },
+                       "RouteClaimsRequirement":  {
+                                                      "role":  "Conducteur"
+                                                  }
+                   },
+                   {
+                       "UpstreamPathTemplate":  "/api/Vehicule",
+                       "UpstreamHttpMethod":  [
+                                                  "GET",
+                                                  "POST"
+                                              ],
+                       "DownstreamPathTemplate":  "/api/Vehicule",
+                       "DownstreamScheme":  "http",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "driver",
+                                                          "Port":  8080
+                                                      }
+                                                  ],
+                       "AuthenticationOptions":  {
+                                                     "AuthenticationProviderKeys":  [
+                                                                                        "Bearer"
+                                                                                    ]
+                                                 },
+                       "RouteClaimsRequirement":  {
+                                                      "role":  "Admin"
+                                                  }
+                   },
+                   {
+                       "UpstreamPathTemplate":  "/api/Vehicule/{id}",
+                       "UpstreamHttpMethod":  [
+                                                  "GET",
+                                                  "PUT",
+                                                  "DELETE"
+                                              ],
+                       "DownstreamPathTemplate":  "/api/Vehicule/{id}",
+                       "DownstreamScheme":  "http",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "driver",
+                                                          "Port":  8080
+                                                      }
+                                                  ],
+                       "AuthenticationOptions":  {
+                                                     "AuthenticationProviderKeys":  [
+                                                                                        "Bearer"
+                                                                                    ]
+                                                 },
+                       "RouteClaimsRequirement":  {
+                                                      "role":  "Admin"
+                                                  }
+                   },
+                   {
+                       "UpstreamPathTemplate":  "/api/Zone",
+                       "UpstreamHttpMethod":  [
+                                                  "GET"
+                                              ],
+                       "DownstreamPathTemplate":  "/api/Zone",
+                       "DownstreamScheme":  "http",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "pricing",
+                                                          "Port":  8080
+                                                      }
+                                                  ],
+                       "AuthenticationOptions":  {
+                                                     "AuthenticationProviderKeys":  [
+                                                                                        "Bearer"
+                                                                                    ]
+                                                 },
+                       "RouteClaimsRequirement":  {
+                                                      "lecturePricing":  "true"
+                                                  }
+                   },
+                   {
+                       "UpstreamPathTemplate":  "/api/Zone/{id}",
+                       "UpstreamHttpMethod":  [
+                                                  "GET"
+                                              ],
+                       "DownstreamPathTemplate":  "/api/Zone/{id}",
+                       "DownstreamScheme":  "http",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "pricing",
+                                                          "Port":  8080
+                                                      }
+                                                  ],
+                       "AuthenticationOptions":  {
+                                                     "AuthenticationProviderKeys":  [
+                                                                                        "Bearer"
+                                                                                    ]
+                                                 },
+                       "RouteClaimsRequirement":  {
+                                                      "lecturePricing":  "true"
+                                                  }
+                   },
+                   {
+                       "UpstreamPathTemplate":  "/api/Zone",
+                       "UpstreamHttpMethod":  [
+                                                  "POST"
+                                              ],
+                       "DownstreamPathTemplate":  "/api/Zone",
+                       "DownstreamScheme":  "http",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "pricing",
+                                                          "Port":  8080
+                                                      }
+                                                  ],
+                       "AuthenticationOptions":  {
+                                                     "AuthenticationProviderKeys":  [
+                                                                                        "Bearer"
+                                                                                    ]
+                                                 },
+                       "RouteClaimsRequirement":  {
+                                                      "role":  "Admin"
+                                                  }
+                   },
+                   {
+                       "UpstreamPathTemplate":  "/api/Zone/{id}",
+                       "UpstreamHttpMethod":  [
+                                                  "PUT",
+                                                  "DELETE"
+                                              ],
+                       "DownstreamPathTemplate":  "/api/Zone/{id}",
+                       "DownstreamScheme":  "http",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "pricing",
+                                                          "Port":  8080
+                                                      }
+                                                  ],
+                       "AuthenticationOptions":  {
+                                                     "AuthenticationProviderKeys":  [
+                                                                                        "Bearer"
+                                                                                    ]
+                                                 },
+                       "RouteClaimsRequirement":  {
+                                                      "role":  "Admin"
+                                                  }
+                   },
+                   {
+                       "UpstreamPathTemplate":  "/api/Tarif",
+                       "UpstreamHttpMethod":  [
+                                                  "GET"
+                                              ],
+                       "DownstreamPathTemplate":  "/api/Tarif",
+                       "DownstreamScheme":  "http",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "pricing",
+                                                          "Port":  8080
+                                                      }
+                                                  ],
+                       "AuthenticationOptions":  {
+                                                     "AuthenticationProviderKeys":  [
+                                                                                        "Bearer"
+                                                                                    ]
+                                                 },
+                       "RouteClaimsRequirement":  {
+                                                      "lecturePricing":  "true"
+                                                  }
+                   },
+                   {
+                       "UpstreamPathTemplate":  "/api/Tarif/{id}",
+                       "UpstreamHttpMethod":  [
+                                                  "GET"
+                                              ],
+                       "DownstreamPathTemplate":  "/api/Tarif/{id}",
+                       "DownstreamScheme":  "http",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "pricing",
+                                                          "Port":  8080
+                                                      }
+                                                  ],
+                       "AuthenticationOptions":  {
+                                                     "AuthenticationProviderKeys":  [
+                                                                                        "Bearer"
+                                                                                    ]
+                                                 },
+                       "RouteClaimsRequirement":  {
+                                                      "lecturePricing":  "true"
+                                                  }
+                   },
+                   {
+                       "UpstreamPathTemplate":  "/api/Tarif/estimation",
+                       "UpstreamHttpMethod":  [
+                                                  "GET"
+                                              ],
+                       "DownstreamPathTemplate":  "/api/Tarif/estimation",
+                       "DownstreamScheme":  "http",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "pricing",
+                                                          "Port":  8080
+                                                      }
+                                                  ],
+                       "Priority":  2,
+                       "AuthenticationOptions":  {
+                                                     "AuthenticationProviderKeys":  [
+                                                                                        "Bearer"
+                                                                                    ]
+                                                 },
+                       "RouteClaimsRequirement":  {
+                                                      "lecturePricing":  "true"
+                                                  }
+                   },
+                   {
+                       "UpstreamPathTemplate":  "/api/Tarif",
+                       "UpstreamHttpMethod":  [
+                                                  "POST"
+                                              ],
+                       "DownstreamPathTemplate":  "/api/Tarif",
+                       "DownstreamScheme":  "http",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "pricing",
+                                                          "Port":  8080
+                                                      }
+                                                  ],
+                       "AuthenticationOptions":  {
+                                                     "AuthenticationProviderKeys":  [
+                                                                                        "Bearer"
+                                                                                    ]
+                                                 },
+                       "RouteClaimsRequirement":  {
+                                                      "role":  "Admin"
+                                                  }
+                   },
+                   {
+                       "UpstreamPathTemplate":  "/api/Tarif/{id}",
+                       "UpstreamHttpMethod":  [
+                                                  "PUT",
+                                                  "DELETE"
+                                              ],
+                       "DownstreamPathTemplate":  "/api/Tarif/{id}",
+                       "DownstreamScheme":  "http",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "pricing",
+                                                          "Port":  8080
+                                                      }
+                                                  ],
+                       "AuthenticationOptions":  {
+                                                     "AuthenticationProviderKeys":  [
+                                                                                        "Bearer"
+                                                                                    ]
+                                                 },
+                       "RouteClaimsRequirement":  {
+                                                      "role":  "Admin"
+                                                  }
+                   },
+                   {
+                       "UpstreamPathTemplate":  "/api/Course",
+                       "UpstreamHttpMethod":  [
+                                                  "POST"
+                                              ],
+                       "DownstreamPathTemplate":  "/api/Course",
+                       "DownstreamScheme":  "http",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "ride",
+                                                          "Port":  8080
+                                                      }
+                                                  ],
+                       "AuthenticationOptions":  {
+                                                     "AuthenticationProviderKeys":  [
+                                                                                        "Bearer"
+                                                                                    ]
+                                                 },
+                       "RouteClaimsRequirement":  {
+                                                      "role":  "Passager"
+                                                  }
+                   },
+                   {
+                       "UpstreamPathTemplate":  "/api/Course/{id}",
+                       "UpstreamHttpMethod":  [
+                                                  "GET"
+                                              ],
+                       "DownstreamPathTemplate":  "/api/Course/{id}",
+                       "DownstreamScheme":  "http",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "ride",
+                                                          "Port":  8080
+                                                      }
+                                                  ],
+                       "AuthenticationOptions":  {
+                                                     "AuthenticationProviderKeys":  [
+                                                                                        "Bearer"
+                                                                                    ]
+                                                 },
+                       "RouteClaimsRequirement":  {
+                                                      "lectureCourse":  "true"
+                                                  }
+                   },
+                   {
+                       "UpstreamPathTemplate":  "/api/Course/passager/{id}",
+                       "UpstreamHttpMethod":  [
+                                                  "GET"
+                                              ],
+                       "DownstreamPathTemplate":  "/api/Course/passager/{id}",
+                       "DownstreamScheme":  "http",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "ride",
+                                                          "Port":  8080
+                                                      }
+                                                  ],
+                       "AuthenticationOptions":  {
+                                                     "AuthenticationProviderKeys":  [
+                                                                                        "Bearer"
+                                                                                    ]
+                                                 },
+                       "RouteClaimsRequirement":  {
+                                                      "role":  "Passager"
+                                                  }
+                   },
+                   {
+                       "UpstreamPathTemplate":  "/api/Course/conducteur/{id}",
+                       "UpstreamHttpMethod":  [
+                                                  "GET"
+                                              ],
+                       "DownstreamPathTemplate":  "/api/Course/conducteur/{id}",
+                       "DownstreamScheme":  "http",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "ride",
+                                                          "Port":  8080
+                                                      }
+                                                  ],
+                       "AuthenticationOptions":  {
+                                                     "AuthenticationProviderKeys":  [
+                                                                                        "Bearer"
+                                                                                    ]
+                                                 },
+                       "RouteClaimsRequirement":  {
+                                                      "role":  "Conducteur"
+                                                  }
+                   },
+                   {
+                       "UpstreamPathTemplate":  "/api/Course/{id}/demarrer",
+                       "UpstreamHttpMethod":  [
+                                                  "PATCH"
+                                              ],
+                       "DownstreamPathTemplate":  "/api/Course/{id}/demarrer",
+                       "DownstreamScheme":  "http",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "ride",
+                                                          "Port":  8080
+                                                      }
+                                                  ],
+                       "AuthenticationOptions":  {
+                                                     "AuthenticationProviderKeys":  [
+                                                                                        "Bearer"
+                                                                                    ]
+                                                 },
+                       "RouteClaimsRequirement":  {
+                                                      "role":  "Conducteur"
+                                                  }
+                   },
+                   {
+                       "UpstreamPathTemplate":  "/api/Course/{id}/terminer",
+                       "UpstreamHttpMethod":  [
+                                                  "PATCH"
+                                              ],
+                       "DownstreamPathTemplate":  "/api/Course/{id}/terminer",
+                       "DownstreamScheme":  "http",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "ride",
+                                                          "Port":  8080
+                                                      }
+                                                  ],
+                       "AuthenticationOptions":  {
+                                                     "AuthenticationProviderKeys":  [
+                                                                                        "Bearer"
+                                                                                    ]
+                                                 },
+                       "RouteClaimsRequirement":  {
+                                                      "role":  "Conducteur"
+                                                  }
+                   },
+                   {
+                       "UpstreamPathTemplate":  "/api/Course/{id}/annuler",
+                       "UpstreamHttpMethod":  [
+                                                  "PATCH"
+                                              ],
+                       "DownstreamPathTemplate":  "/api/Course/{id}/annuler",
+                       "DownstreamScheme":  "http",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "ride",
+                                                          "Port":  8080
+                                                      }
+                                                  ],
+                       "AuthenticationOptions":  {
+                                                     "AuthenticationProviderKeys":  [
+                                                                                        "Bearer"
+                                                                                    ]
+                                                 },
+                       "RouteClaimsRequirement":  {
+                                                      "role":  "Passager"
+                                                  }
+                   },
+                   {
+                       "UpstreamPathTemplate":  "/api/Paiement/course/{id}",
+                       "UpstreamHttpMethod":  [
+                                                  "GET"
+                                              ],
+                       "DownstreamPathTemplate":  "/api/Paiement/course/{id}",
+                       "DownstreamScheme":  "http",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "payment",
+                                                          "Port":  8080
+                                                      }
+                                                  ],
+                       "Priority":  10,
+                       "AuthenticationOptions":  {
+                                                     "AuthenticationProviderKeys":  [
+                                                                                        "Bearer"
+                                                                                    ]
+                                                 },
+                       "RouteClaimsRequirement":  {
+                                                      "role":  "Passager"
+                                                  }
+                   },
+                   {
+                       "UpstreamPathTemplate":  "/api/Paiement",
+                       "UpstreamHttpMethod":  [
+                                                  "GET"
+                                              ],
+                       "DownstreamPathTemplate":  "/api/Paiement",
+                       "DownstreamScheme":  "http",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "payment",
+                                                          "Port":  8080
+                                                      }
+                                                  ],
+                       "Priority":  5,
+                       "AuthenticationOptions":  {
+                                                     "AuthenticationProviderKeys":  [
+                                                                                        "Bearer"
+                                                                                    ]
+                                                 },
+                       "RouteClaimsRequirement":  {
+                                                      "role":  "Admin"
+                                                  }
+                   },
+                   {
+                       "UpstreamPathTemplate":  "/api/Paiement/{id}",
+                       "UpstreamHttpMethod":  [
+                                                  "GET"
+                                              ],
+                       "DownstreamPathTemplate":  "/api/Paiement/{id}",
+                       "DownstreamScheme":  "http",
+                       "DownstreamHostAndPorts":  [
+                                                      {
+                                                          "Host":  "payment",
+                                                          "Port":  8080
+                                                      }
+                                                  ],
+                       "Priority":  1,
+                       "AuthenticationOptions":  {
+                                                     "AuthenticationProviderKeys":  [
+                                                                                        "Bearer"
+                                                                                    ]
+                                                 },
+                       "RouteClaimsRequirement":  {
+                                                      "role":  "Admin"
+                                                  }
+                   }
+               ],
+    "GlobalConfiguration":  {
+                                "BaseUrl":  "http://localhost:8088"
+                            }
+}

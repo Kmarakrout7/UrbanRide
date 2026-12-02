@@ -1,0 +1,319 @@
+
+<main class="welcome-page">
+
+  <div class="welcome-card">
+
+    <div class="brand">
+
+      <img
+        src="images/urbanride-logo.svg"
+        alt="Logo UrbanRide"
+        class="brand-logo">
+
+      <h1>Urban<span>Ride</span></h1>
+
+    </div>
+
+    <div class="separator"></div>
+
+    <span class="status-badge">
+      <span class="status-dot"></span>
+      Initialisation réussie
+    </span>
+
+    <h2>Bienvenue sur UrbanRide</h2>
+
+    <p class="description">
+      Votre plateforme de covoiturage urbain
+      à la demande.
+    </p>
+
+    <div class="features">
+
+      <div class="feature">
+        <strong>Admin</strong>
+        <span>Administration</span>
+      </div>
+
+      <div class="feature">
+        <strong>Passager</strong>
+        <span>Mobilité urbaine</span>
+      </div>
+
+      <div class="feature">
+        <strong>Conducteur</strong>
+        <span>Gestion des missions</span>
+      </div>
+
+    </div>
+
+    <section class="connection-section">
+
+      <h3>Connexion au Backend</h3>
+
+      <p>
+        Vérification de la communication
+        avec Gateway.API
+      </p>
+
+      <button
+        type="button"
+        class="connection-button"
+        [disabled]="loading()"
+        (click)="testerConnexion()">
+
+        @if (loading()) {
+          Connexion en cours...
+        } @else {
+          Tester la connexion
+        }
+
+      </button>
+
+      @if (connexion(); as result) {
+
+        <div
+          class="connection-result"
+          role="status"
+          [class.connection-success]="result.connected"
+          [class.connection-error]="!result.connected">
+
+          <strong>
+            @if (result.connected) {
+              Gateway accessible
+            } @else {
+              Échec de connexion
+            }
+          </strong>
+
+          <span>{{ result.message }}</span>
+
+          <small>
+            Statut HTTP : {{ result.status }}
+          </small>
+
+        </div>
+
+      }
+
+    </section>
+
+<section class="auth-test-section">
+
+  <h3>Test d'authentification</h3>
+
+  <p class="auth-description">
+    Vérification de la connexion sécurisée
+    avec ASP.NET Core Identity et JWT.
+  </p>
+
+  @if (!authService.session()) {
+
+    <form
+      [formGroup]="loginForm"
+      (ngSubmit)="testerLogin()"
+      class="auth-form">
+
+      <div class="form-group">
+
+        <label for="email">
+          Adresse email
+        </label>
+
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          placeholder="exemple@urbanride.tn"
+          autocomplete="username">
+
+        @if (
+          loginForm.controls.email.touched
+          && loginForm.controls.email.invalid
+        ) {
+
+          <small class="field-error">
+            Veuillez saisir une adresse email valide.
+          </small>
+
+        }
+
+      </div>
+
+      <div class="form-group">
+
+        <label for="password">
+          Mot de passe
+        </label>
+
+        <input
+          id="password"
+          type="password"
+          formControlName="password"
+          placeholder="Votre mot de passe"
+          autocomplete="current-password">
+
+        @if (
+          loginForm.controls.password.touched
+          && loginForm.controls.password.invalid
+        ) {
+
+          <small class="field-error">
+            Le mot de passe est obligatoire.
+          </small>
+
+        }
+
+      </div>
+
+      <button
+        type="submit"
+        class="auth-button"
+        [disabled]="authLoading()">
+
+        @if (authLoading()) {
+          Connexion en cours...
+        } @else {
+          Se connecter
+        }
+
+      </button>
+
+    </form>
+
+  } @else {
+
+    @if (authService.session(); as user) {
+
+      <div class="user-card">
+
+        <div class="user-avatar">
+          {{ user.prenom.charAt(0) }}
+          {{ user.nom.charAt(0) }}
+        </div>
+
+        <h4>
+          {{ user.prenom }} {{ user.nom }}
+        </h4>
+
+        <p>{{ user.email }}</p>
+
+        <div class="role-list">
+
+          @for (role of user.roles; track role) {
+
+            <span class="role-badge">
+              {{ role }}
+            </span>
+
+          }
+
+        </div>
+
+        <div class="token-status">
+          JWT reçu
+        </div>
+
+      </div>
+
+      <div class="auth-actions">
+
+        <button
+          type="button"
+          class="auth-button"
+          (click)="testerProfil()"
+          [disabled]="authLoading()">
+
+          Vérifier mon profil
+
+        </button>
+
+        <button
+          type="button"
+          class="logout-button"
+          (click)="testerLogout()"
+          [disabled]="authLoading()">
+
+          Se déconnecter
+
+        </button>
+
+      </div>
+
+    }
+
+  }
+
+  @if (authMessage()) {
+
+    <div
+      class="auth-success"
+      role="status">
+
+      {{ authMessage() }}
+
+    </div>
+
+  }
+
+  @if (authError()) {
+
+    <div
+      class="auth-error"
+      role="alert">
+
+      {{ authError() }}
+
+    </div>
+
+  }
+
+  @if (profil(); as userProfil) {
+
+    <div class="profile-details">
+
+      <h4>Profil reçu depuis le Backend</h4>
+
+      <div class="profile-row">
+        <span>Identifiant</span>
+        <strong>{{ userProfil.userId }}</strong>
+      </div>
+
+      <div class="profile-row">
+        <span>Nom</span>
+        <strong>{{ userProfil.nom }}</strong>
+      </div>
+
+      <div class="profile-row">
+        <span>Prénom</span>
+        <strong>{{ userProfil.prenom }}</strong>
+      </div>
+
+      <div class="profile-row">
+        <span>Email</span>
+        <strong>{{ userProfil.email }}</strong>
+      </div>
+
+      <div class="profile-row">
+        <span>Rôles</span>
+        <strong>
+          {{ userProfil.roles.join(', ') }}
+        </strong>
+      </div>
+
+    </div>
+
+  }
+
+</section>
+
+
+    <p class="footer">
+      UrbanRide © 2026
+    </p>
+
+  </div>
+
+</main>
+
+

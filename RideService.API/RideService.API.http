@@ -1,0 +1,6 @@
+@RideService.API_HostAddress = http://localhost:5036
+
+GET {{RideService.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

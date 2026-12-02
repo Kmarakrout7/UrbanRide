@@ -1,0 +1,644 @@
+
+<section class="management-page">
+
+  <!-- En-tete -->
+
+  <header class="page-header">
+
+    <div>
+
+      <span class="eyebrow">
+        ESPACE CONDUCTEUR / URBANRIDE
+      </span>
+
+      <h1>{{ titre }}</h1>
+
+      <p>
+        Gérez votre activité et vos missions UrbanRide.
+      </p>
+
+    </div>
+
+    <button
+      type="button"
+      class="secondary-button"
+      [disabled]="loading() || saving()"
+      (click)="actualiser()">
+
+      Actualiser
+
+    </button>
+
+  </header>
+
+  <!-- Messages -->
+
+  @if (errorMessage()) {
+
+    <div class="alert error" role="alert">
+
+      {{ errorMessage() }}
+
+    </div>
+
+  }
+
+  @if (successMessage()) {
+
+    <div class="alert success" role="status">
+
+      ✓ {{ successMessage() }}
+
+    </div>
+
+  }
+
+  @if (actionError() && !confirmation()) {
+
+    <div class="alert error" role="alert">
+
+      {{ actionError() }}
+
+    </div>
+
+  }
+
+  <!-- Chargement initial -->
+
+  @if (loading() && !profil()) {
+
+    <div class="table-card empty-state">
+
+      <span class="spinner"></span>
+
+      Chargement du profil conducteur...
+
+    </div>
+
+  }
+
+  <!-- Profil et disponibilite -->
+
+  @if (profil(); as conducteur) {
+
+    <div class="driver-grid">
+
+      <!-- Informations personnelles -->
+
+      <article class="driver-card">
+
+        <div class="driver-avatar">
+
+          {{ conducteur.prenom.slice(0, 1) }}
+          {{ conducteur.nom.slice(0, 1) }}
+
+        </div>
+
+        <div>
+
+          <h2>
+            {{ conducteur.prenom }}
+            {{ conducteur.nom }}
+          </h2>
+
+          <p>
+            Conducteur #{{ conducteur.conducteurId }}
+          </p>
+
+          <p>
+            Téléphone : {{ conducteur.telephone }}
+          </p>
+
+          <p>
+            Permis : {{ conducteur.numeroPermis }}
+          </p>
+
+        </div>
+
+      </article>
+
+      <!-- Disponibilite -->
+
+      <article class="availability-card">
+
+        <div class="availability-header">
+
+          <div>
+
+            <span class="eyebrow">
+              STATUT ACTUEL
+            </span>
+
+            <h2
+              [class.available-text]="conducteur.disponible">
+
+              {{ conducteur.disponible
+                ? 'Disponible'
+                : 'Indisponible' }}
+
+            </h2>
+
+          </div>
+
+          <button
+            type="button"
+            class="toggle-switch"
+            role="switch"
+            aria-label="Disponibilité du conducteur"
+            [class.enabled]="conducteur.disponible"
+            [attr.aria-checked]="conducteur.disponible"
+            [disabled]="
+              saving()
+              || loading()
+              || !!errorMessage()
+            "
+            (click)="changerDisponibilite(
+              !conducteur.disponible
+            )">
+
+            <span></span>
+
+          </button>
+
+        </div>
+
+        <p>
+
+          {{ conducteur.disponible
+
+            ? 'Vous pouvez recevoir de nouvelles missions.'
+
+            : 'Vous ne pouvez pas recevoir de nouvelles missions pour le moment.' }}
+
+        </p>
+
+        @if (saving() && !confirmation()) {
+
+          <small class="hint">
+            Modification en cours...
+          </small>
+
+        }
+
+      </article>
+
+    </div>
+
+    <!-- Page disponibilite -->
+
+    @if (isDisponibilite) {
+
+      <article class="table-card">
+
+        <div class="table-header">
+
+          <div>
+
+            <h2>Conditions de disponibilité</h2>
+
+            <p>
+              Règles de fonctionnement du service.
+            </p>
+
+          </div>
+
+        </div>
+
+        <div class="rules">
+
+          <div class="rule">
+
+            <span>1</span>
+
+            <p>
+              Vous devez posséder au moins un véhicule.
+            </p>
+
+          </div>
+
+          <div class="rule">
+
+            <span>2</span>
+
+            <p>
+              Vous ne pouvez pas modifier votre
+              disponibilité pendant une affectation active.
+            </p>
+
+          </div>
+
+          <div class="rule">
+
+            <span>3</span>
+
+            <p>
+              Lorsqu'une mission vous est affectée,
+              le Backend gère votre disponibilité.
+            </p>
+
+          </div>
+
+          <div class="rule">
+
+            <span>4</span>
+
+            <p>
+              Consultez régulièrement vos missions
+              pour prendre en charge vos passagers.
+            </p>
+
+          </div>
+
+        </div>
+
+      </article>
+
+    } @else {
+
+      <!-- Historique des missions -->
+
+      <div class="summary-card">
+
+        <div class="summary-icon">🚘</div>
+
+        <div>
+
+          <p>Nombre total de missions</p>
+
+          <strong>{{ total() }}</strong>
+
+        </div>
+
+      </div>
+
+      <div class="info-banner">
+
+        Les nouvelles missions et leurs statuts
+        sont actualisés automatiquement
+        toutes les cinq secondes.
+
+      </div>
+
+      <div class="table-card">
+
+        <div class="table-header">
+
+          <div>
+
+            <h2>Mes missions</h2>
+
+            <p>{{ total() }} résultat(s)</p>
+
+          </div>
+
+        </div>
+
+        @if (loading()) {
+
+          <div class="empty-state">
+
+            <span class="spinner"></span>
+
+            Chargement des missions...
+
+          </div>
+
+        } @else if (!courses().length) {
+
+          <div class="empty-state">
+
+            <h3>Aucune mission trouvée</h3>
+
+            <p>
+              Vos courses apparaîtront ici
+              lorsqu'elles vous seront affectées.
+            </p>
+
+          </div>
+
+        } @else {
+
+          <div class="table-scroll">
+
+            <table>
+
+              <thead>
+
+                <tr>
+
+                  <th>Course</th>
+                  <th>Trajet</th>
+                  <th>Date</th>
+                  <th>Distance</th>
+                  <th>Durée</th>
+                  <th>Prix estimé</th>
+                  <th>Statut</th>
+                  <th>Paiement</th>
+                  <th>Actions</th>
+
+                </tr>
+
+              </thead>
+
+              <tbody>
+
+                @for (
+                  course of courses();
+                  track course.courseId
+                ) {
+
+                  <tr>
+
+                    <td class="id-cell">
+
+                      #{{ course.courseId }}
+
+                    </td>
+
+                    <td class="trip-cell">
+
+                      <strong>
+                        {{ course.adresseDepart }}
+                      </strong>
+
+                      <small>
+                        → {{ course.adresseArrivee }}
+                      </small>
+
+                    </td>
+
+                    <td>
+                      {{ date(course.dateDemande) }}
+                    </td>
+
+                    <td>
+                      {{ course.distanceKm }} km
+                    </td>
+
+                    <td>
+                      {{ course.dureeMinutes }} min
+                    </td>
+
+                    <td class="money-cell">
+
+                      {{ montant(course.prixEstime) }}
+
+                    </td>
+
+                    <td>
+
+                      <span
+                        class="course-status"
+                        [class.pending]="
+                          course.statut === 'EnAttente'
+                        "
+                        [class.accepted]="
+                          course.statut === 'Acceptee'
+                        "
+                        [class.running]="
+                          course.statut === 'EnCours'
+                        "
+                        [class.completed]="
+                          course.statut === 'Terminee'
+                        "
+                        [class.cancelled]="
+                          course.statut === 'Annulee'
+                        ">
+
+                        {{ statut(course.statut) }}
+
+                      </span>
+
+                    </td>
+
+                    <td>
+
+                      @if (course.paiementEffectue) {
+
+                        <span class="course-status completed">
+
+                          Effectué
+
+                        </span>
+
+                      } @else if (
+                        course.statut === 'Terminee'
+                      ) {
+
+                        <span class="course-status pending">
+
+                          En traitement
+
+                        </span>
+
+                      } @else {
+
+                        <span class="hint">
+
+                          Non disponible
+
+                        </span>
+
+                      }
+
+                    </td>
+
+                    <td>
+
+                      @if (course.statut === 'Acceptee') {
+
+                        <button
+                          type="button"
+                          class="primary-button"
+                          [disabled]="
+                            saving() || !!errorMessage()
+                          "
+                          (click)="demanderAction(
+                            course,
+                            'demarrer'
+                          )">
+
+                          Démarrer
+
+                        </button>
+
+                      } @else if (course.statut === 'EnCours') {
+
+                        <button
+                          type="button"
+                          class="finish-button"
+                          [disabled]="
+                            saving() || !!errorMessage()
+                          "
+                          (click)="demanderAction(
+                            course,
+                            'terminer'
+                          )">
+
+                          Terminer
+
+                        </button>
+
+                      } @else {
+
+                        <span class="hint">
+
+                          Aucune action
+
+                        </span>
+
+                      }
+
+                    </td>
+
+                  </tr>
+
+                }
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+        }
+
+        <!-- Pagination -->
+
+        <div class="pagination">
+
+          <span>
+            {{ total() }} mission(s)
+          </span>
+
+          <div class="pagination-actions">
+
+            <button
+              type="button"
+              class="secondary-button"
+              [disabled]="
+                page() <= 1
+                || loading()
+                || saving()
+              "
+              (click)="changerPage(page() - 1)">
+
+              Précédent
+
+            </button>
+
+            <strong>
+
+              {{ page() }} / {{ totalPages() || 1 }}
+
+            </strong>
+
+            <button
+              type="button"
+              class="secondary-button"
+              [disabled]="
+                page() >= totalPages()
+                || loading()
+                || saving()
+              "
+              (click)="changerPage(page() + 1)">
+
+              Suivant
+
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    }
+
+  }
+
+</section>
+
+<!-- Confirmation de changement de statut -->
+
+@if (confirmation(); as action) {
+
+  <div class="modal-overlay">
+
+    <section
+      class="modal confirmation-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="action-title">
+
+      <div class="action-icon">✓</div>
+
+      <h2 id="action-title">
+
+        {{ action.action === 'demarrer'
+
+          ? 'Démarrer la course ?'
+
+          : 'Terminer la course ?' }}
+
+      </h2>
+
+      <p>
+
+        {{ action.action === 'demarrer'
+
+          ? 'Confirmez que votre passager a été pris en charge.'
+
+          : 'Confirmez que votre passager est arrivé à destination.' }}
+
+      </p>
+
+      <p>
+
+        Course #{{ action.courseId }}
+
+      </p>
+
+      @if (actionError()) {
+
+        <div class="alert error" role="alert">
+
+          {{ actionError() }}
+
+        </div>
+
+      }
+
+      <footer class="modal-footer">
+
+        <button
+          type="button"
+          class="secondary-button"
+          [disabled]="saving()"
+          (click)="annulerAction()">
+
+          Annuler
+
+        </button>
+
+        <button
+          type="button"
+          class="primary-button"
+          [disabled]="
+            saving() || loading() || !!errorMessage()
+          "
+          (click)="confirmerAction()">
+
+          {{ saving()
+            ? 'Traitement...'
+            : 'Confirmer' }}
+
+        </button>
+
+      </footer>
+
+    </section>
+
+  </div>
+
+}

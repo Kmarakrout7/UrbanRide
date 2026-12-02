@@ -1,0 +1,659 @@
+
+<section class="management-page">
+
+  <header class="page-header">
+
+    <div>
+
+      <span class="eyebrow">
+        ESPACE PASSAGER / URBANRIDE
+      </span>
+
+      <h1>{{ titre }}</h1>
+
+      <p>
+        Gérez vos déplacements et consultez vos courses.
+      </p>
+
+    </div>
+
+    @if (!isNew) {
+
+      <a
+        class="primary-button"
+        routerLink="/passager/nouvelle-course">
+
+        + Nouvelle course
+
+      </a>
+
+    }
+
+  </header>
+
+  @if (errorMessage()) {
+
+    <div class="alert error" role="alert">
+
+      {{ errorMessage() }}
+
+    </div>
+
+  }
+
+  <!-- =====================================
+       NOUVELLE COURSE
+       ===================================== -->
+
+  @if (isNew) {
+
+    <div class="booking-grid">
+
+      <div class="booking-card">
+
+        <h2>Informations du trajet</h2>
+
+        <form
+          [formGroup]="form"
+          (ngSubmit)="demanderCourse()"
+          novalidate>
+
+          <fieldset [disabled]="saving()">
+
+            <div class="form-group">
+
+              <label for="zoneId">
+                Zone de déplacement *
+              </label>
+
+              <select
+                id="zoneId"
+                formControlName="zoneId">
+
+                <option [ngValue]="0">
+                  Sélectionner une zone
+                </option>
+
+                @for (zone of zones(); track zone.zoneId) {
+
+                  <option [ngValue]="zone.zoneId">
+
+                    {{ zone.nom }} — {{ zone.ville }}
+
+                  </option>
+
+                }
+
+              </select>
+
+            </div>
+
+            @if (loading()) {
+
+              <p class="hint">
+                Chargement des zones...
+              </p>
+
+            } @else if (!zones().length) {
+
+              <div class="alert error">
+
+                Aucune zone disponible.
+
+                <button
+                  type="button"
+                  class="secondary-button"
+                  (click)="chargerZones()">
+
+                  Réessayer
+
+                </button>
+
+              </div>
+
+            }
+
+            <div class="form-group">
+
+              <label for="adresseDepart">
+                Adresse de départ *
+              </label>
+
+              <input
+                id="adresseDepart"
+                type="text"
+                formControlName="adresseDepart"
+                maxlength="200"
+                placeholder="Votre adresse de départ">
+
+            </div>
+
+            <div class="form-group">
+
+              <label for="adresseArrivee">
+                Adresse d'arrivée *
+              </label>
+
+              <input
+                id="adresseArrivee"
+                type="text"
+                formControlName="adresseArrivee"
+                maxlength="200"
+                placeholder="Votre destination">
+
+            </div>
+
+            <div class="form-grid">
+
+              <div class="form-group">
+
+                <label for="distanceKm">
+                  Distance (km) *
+                </label>
+
+                <input
+                  id="distanceKm"
+                  type="number"
+                  formControlName="distanceKm"
+                  min="0.1"
+                  step="0.1">
+
+              </div>
+
+              <div class="form-group">
+
+                <label for="dureeMinutes">
+                  Durée estimée (min) *
+                </label>
+
+                <input
+                  id="dureeMinutes"
+                  type="number"
+                  formControlName="dureeMinutes"
+                  min="1"
+                  step="1">
+
+              </div>
+
+            </div>
+
+            <button
+              type="button"
+              class="secondary-button estimate-button"
+              [disabled]="
+                estimating()
+                || loading()
+                || !zones().length
+              "
+              (click)="estimer()">
+
+              {{ estimating()
+                ? 'Calcul en cours...'
+                : 'Calculer le prix estimé' }}
+
+            </button>
+
+            @if (estimation(); as result) {
+
+              <div class="estimate-card">
+
+                <span>Prix estimé de votre course</span>
+
+                <strong>
+                  {{ montant(result.prixEstime) }}
+                </strong>
+
+                <small>
+                  Montant calculé par PricingService.
+                </small>
+
+              </div>
+
+            }
+
+            <button
+              type="submit"
+              class="primary-button booking-button"
+              [disabled]="
+                !estimation()
+                || saving()
+                || estimating()
+                || form.invalid
+              ">
+
+              {{ saving()
+                ? 'Demande en cours...'
+                : 'Demander une course' }}
+
+            </button>
+
+          </fieldset>
+
+        </form>
+
+      </div>
+
+      <aside class="booking-card instructions">
+
+        <h2>Comment ça marche ?</h2>
+
+        <div class="instruction">
+          <span>1</span>
+          <div>
+            <strong>Préparez votre trajet</strong>
+            <p>
+              Sélectionnez votre zone et renseignez
+              les informations du déplacement.
+            </p>
+          </div>
+        </div>
+
+        <div class="instruction">
+          <span>2</span>
+          <div>
+            <strong>Estimez votre prix</strong>
+            <p>
+              Le service de tarification calcule
+              le montant de la course.
+            </p>
+          </div>
+        </div>
+
+        <div class="instruction">
+          <span>3</span>
+          <div>
+            <strong>Confirmez votre demande</strong>
+            <p>
+              UrbanRide recherche automatiquement
+              un conducteur disponible.
+            </p>
+          </div>
+        </div>
+
+        <div class="instruction">
+          <span>4</span>
+          <div>
+            <strong>Suivez votre course</strong>
+            <p>
+              Retrouvez son statut et son paiement
+              dans votre historique.
+            </p>
+          </div>
+        </div>
+
+      </aside>
+
+    </div>
+
+  } @else {
+
+    <!-- =====================================
+         HISTORIQUE ET PAIEMENTS
+         ===================================== -->
+
+    <div class="summary-card">
+
+      <div class="summary-icon">🚘</div>
+
+      <div>
+
+        <p>Nombre total de mes courses</p>
+
+        <strong>{{ loading() ? '—' : total() }}</strong>
+
+      </div>
+
+    </div>
+
+    <div class="info-banner">
+
+      Les statuts sont actualisés automatiquement
+      toutes les cinq secondes.
+
+      @if (isPayment) {
+
+        Le paiement est simulé et généré
+        après la terminaison de la course.
+
+      }
+
+    </div>
+
+    <div class="table-card">
+
+      <div class="table-header">
+
+        <div>
+
+          <h2>
+            {{ isPayment
+              ? 'Paiements associés à mes courses'
+              : 'Mes courses' }}
+          </h2>
+
+          <p>{{ total() }} course(s)</p>
+
+        </div>
+
+        <button
+          type="button"
+          class="secondary-button"
+          [disabled]="loading()"
+          (click)="actualiser()">
+
+          Actualiser
+
+        </button>
+
+      </div>
+
+      @if (loading()) {
+
+        <div class="empty-state">
+
+          <span class="spinner"></span>
+
+          Chargement des courses...
+
+        </div>
+
+      } @else if (!courses().length) {
+
+        <div class="empty-state">
+
+          <h3>
+            {{ errorMessage()
+              ? 'Chargement impossible'
+              : 'Aucune course trouvée' }}
+          </h3>
+
+          <a routerLink="/passager/nouvelle-course">
+
+            Demander une nouvelle course
+
+          </a>
+
+        </div>
+
+      } @else {
+
+        <div class="table-scroll">
+
+          <table>
+
+            <thead>
+
+              <tr>
+
+                <th>Course</th>
+                <th>Trajet</th>
+                <th>Date</th>
+                <th>Conducteur</th>
+                <th>Prix estimé</th>
+                <th>Statut</th>
+                <th>Paiement</th>
+
+              </tr>
+
+            </thead>
+
+            <tbody>
+
+              @for (course of courses(); track course.courseId) {
+
+                <tr>
+
+                  <td class="id-cell">
+                    #{{ course.courseId }}
+                  </td>
+
+                  <td class="trip-cell">
+
+                    <strong>
+                      {{ course.adresseDepart }}
+                    </strong>
+
+                    <small>
+                      → {{ course.adresseArrivee }}
+                    </small>
+
+                  </td>
+
+                  <td>
+                    {{ date(course.dateDemande) }}
+                  </td>
+
+                  <td>
+
+                    {{ course.conducteurId
+                      ? '#' + course.conducteurId
+                      : 'Non affecté' }}
+
+                  </td>
+
+                  <td class="money-cell">
+
+                    {{ montant(course.prixEstime) }}
+
+                  </td>
+
+                  <td>
+
+                    <span
+                      class="course-status"
+                      [class.pending]="
+                        course.statut === 'EnAttente'
+                      "
+                      [class.accepted]="
+                        course.statut === 'Acceptee'
+                      "
+                      [class.running]="
+                        course.statut === 'EnCours'
+                      "
+                      [class.completed]="
+                        course.statut === 'Terminee'
+                      "
+                      [class.cancelled]="
+                        course.statut === 'Annulee'
+                      ">
+
+                      {{ statut(course.statut) }}
+
+                    </span>
+
+                  </td>
+
+                  <td>
+
+                    @if (
+                      course.paiementEffectue
+                      || course.statut === 'Terminee'
+                    ) {
+
+                      <button
+                        type="button"
+                        class="edit-button"
+                        [disabled]="paiementLoading()"
+                        (click)="consulterPaiement(course)">
+
+                        {{ course.paiementEffectue
+                          ? 'Voir le paiement'
+                          : 'Vérifier le paiement' }}
+
+                      </button>
+
+                    } @else {
+
+                      <span class="hint">
+                        Non disponible
+                      </span>
+
+                    }
+
+                  </td>
+
+                </tr>
+
+              }
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+      }
+
+      <div class="pagination">
+
+        <span>
+          {{ total() }} résultat(s)
+        </span>
+
+        <div class="pagination-actions">
+
+          <button
+            type="button"
+            class="secondary-button"
+            [disabled]="page() <= 1 || loading()"
+            (click)="changerPage(page() - 1)">
+
+            Précédent
+
+          </button>
+
+          <strong>
+
+            {{ page() }} / {{ totalPages() || 1 }}
+
+          </strong>
+
+          <button
+            type="button"
+            class="secondary-button"
+            [disabled]="
+              page() >= totalPages() || loading()
+            "
+            (click)="changerPage(page() + 1)">
+
+            Suivant
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  }
+
+</section>
+
+<!-- =====================================
+     DETAIL DU PAIEMENT
+     ===================================== -->
+
+@if (paiementCourseId() !== null) {
+
+  <div class="modal-overlay">
+
+    <section
+      class="modal payment-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="payment-title">
+
+      <header class="modal-header">
+
+        <div>
+
+          <h2 id="payment-title">
+            Détails du paiement
+          </h2>
+
+          <p>
+            Course #{{ paiementCourseId() }}
+          </p>
+
+        </div>
+
+        <button
+          type="button"
+          class="close-button"
+          aria-label="Fermer"
+          (click)="fermerPaiement()">
+
+          ×
+
+        </button>
+
+      </header>
+
+      @if (paiementLoading()) {
+
+        <div class="empty-state">
+
+          <span class="spinner"></span>
+
+          Chargement du paiement...
+
+        </div>
+
+      } @else if (paiement(); as p) {
+
+        <div class="estimate-card">
+
+          <span>Montant du paiement simulé</span>
+
+          <strong>{{ montant(p.montant) }}</strong>
+
+        </div>
+
+        <dl class="payment-details">
+
+          <dt>Identifiant</dt>
+          <dd>#{{ p.paiementId }}</dd>
+
+          <dt>Course</dt>
+          <dd>#{{ p.courseId }}</dd>
+
+          <dt>Date</dt>
+          <dd>{{ date(p.datePaiement) }}</dd>
+
+          <dt>Mode</dt>
+          <dd>{{ p.modePaiement }}</dd>
+
+          <dt>Statut</dt>
+          <dd>{{ p.statut }}</dd>
+
+        </dl>
+
+      } @else {
+
+        <div class="info-banner">
+
+          {{ paiementMessage() }}
+
+        </div>
+
+      }
+
+      <footer class="modal-footer">
+
+        <button
+          type="button"
+          class="primary-button"
+          (click)="fermerPaiement()">
+
+          Fermer
+
+        </button>
+
+      </footer>
+
+    </section>
+
+  </div>
+
+}

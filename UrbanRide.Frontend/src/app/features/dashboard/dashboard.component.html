@@ -1,0 +1,31 @@
+<section class="heading">
+  <div><p class="eyebrow">TABLEAU DE BORD · {{ role.toUpperCase() }}</p>
+    <h1>Bonjour, {{ auth.session()?.prenom }}</h1>
+    <p>Retrouvez les informations de votre espace UrbanRide.</p>
+  </div>
+  @if (role !== 'Conducteur') { <button type="button" (click)="refresh()" [disabled]="loading()">{{ loading() ? 'Actualisation…' : '↻ Actualiser' }}</button> }
+</section>
+@if (error()) { <p class="alert" role="alert">{{ error() }}</p> }
+@if (loading()) { <p class="loading" role="status">Chargement des données du Gateway…</p> }
+@if (role === 'Admin') {
+  <section class="cards" aria-label="Indicateurs administrateur">
+    @for (card of cards(); track card.label) {
+      <article class="metric"><span class="metric-icon">{{ card.icon }}</span><p>{{ card.label }}</p><strong>{{ card.value === null ? '—' : (card.value | number:'1.0-0') }}</strong><small>{{ card.value === null ? 'Non disponible' : 'Données du Gateway' }}</small></article>
+    }
+  </section>
+  <section class="panel"><h2>Administration UrbanRide</h2><p>Les indicateurs ci-dessus utilisent le total des réponses paginées. Les modules de gestion des conducteurs, véhicules, zones, tarifs et paiements seront ajoutés aux prochaines étapes.</p></section>
+} @else if (role === 'Passager') {
+  <section class="cards"><article class="metric"><span class="metric-icon">01</span><p>Mes courses</p><strong>{{ totalCourses() === null ? '—' : totalCourses() }}</strong><small>Nombre total de courses</small></article></section>
+  <section class="panel"><h2>Mes courses · première page</h2><p>Jusqu'à 5 courses récupérées depuis RideService via le Gateway.</p>
+    @if (!loading() && !error() && courses().length === 0) { <p class="empty">Vous n'avez pas encore de course.</p> }
+    @if (courses().length) {
+      <div class="table-wrap"><table><thead><tr><th>Trajet</th><th>Date</th><th>Prix estimé</th><th>Statut</th></tr></thead><tbody>
+        @for (course of courses(); track course.courseId) {
+          <tr><td><strong>{{ course.adresseDepart }}</strong><small>→ {{ course.adresseArrivee }}</small></td><td>{{ course.dateDemande | date:'dd/MM/yyyy HH:mm' }}</td><td>{{ course.prixEstime | number:'1.2-3' }}</td><td><span class="status">{{ statuses[course.statut] || course.statut }}</span></td></tr>
+        }
+      </tbody></table></div>
+    }
+  </section>
+} @else {
+  <section class="panel"><h2>Espace conducteur</h2><p>Votre session conducteur est active. La disponibilité et les missions seront connectées lors de l'intégration du profil métier conducteur.</p><p class="empty">Aucun indicateur fictif : le Gateway exige le conducteurId correspondant à votre compte Identity.</p></section>
+}

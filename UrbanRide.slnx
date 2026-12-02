@@ -1,0 +1,11 @@
+<Solution>
+  <Project Path="DriverService.API/DriverService.API.csproj" />
+  <Project Path="Gateway.API/Gateway.API.csproj" Id="7e609f9c-72da-4792-9422-eaab4c745131" />
+  <Project Path="PaymentService.API/PaymentService.API.csproj" />
+  <Project Path="PricingService.API/PricingService.API.csproj" Id="994a2fba-e91d-4dbc-aaa4-bfa3db668f46" />
+  <Project Path="RideService.API/RideService.API.csproj" Id="b1657bb4-af7c-45c3-97fb-1ab24d1cdc3c" />
+  <Project Path="RideService.Application/RideService.Application.csproj" Id="88629d8e-27e6-4066-969a-212b34cfa795" />
+  <Project Path="RideService.Domain/RideService.Domain.csproj" Id="aa57f4db-f104-4287-b128-6880a5767611" />
+  <Project Path="RideService.Infrastructure/RideService.Infrastructure.csproj" Id="66ba59bb-ec36-487d-ad99-afba4ff58dd7" />
+  <Project Path="UrbanRide.Contracts/UrbanRide.Contracts.csproj" Id="786ab7d8-1ee4-4090-be80-02b4b90529f1" />
+</Solution>

@@ -1,0 +1,426 @@
+
+<div class="shell">
+
+  @if (menuOpen()) {
+
+    <button
+      type="button"
+      class="overlay"
+      aria-label="Fermer le menu"
+      (click)="menuOpen.set(false)">
+    </button>
+
+  }
+
+  <!-- =====================================
+       SIDEBAR
+       ===================================== -->
+
+  <aside
+    class="sidebar"
+    [class.open]="menuOpen()">
+
+    <a
+      [routerLink]="home"
+      class="brand"
+      (click)="menuOpen.set(false)">
+
+      <img
+        src="images/urbanride-logo.svg"
+        alt="UrbanRide"
+        width="42"
+        height="42">
+
+      <span>
+
+        Urban<span class="accent">Ride</span>
+
+        <small>Mobilité urbaine</small>
+
+      </span>
+
+    </a>
+
+    <div class="space-label">
+
+      ESPACE {{ role.toUpperCase() }}
+
+    </div>
+
+    <nav aria-label="Navigation principale">
+
+      <!-- Dashboard -->
+
+      <a
+        class="nav-link"
+        [routerLink]="home"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        (click)="menuOpen.set(false)">
+
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          aria-hidden="true">
+
+          <rect x="3" y="3" width="7" height="7" rx="1"/>
+          <rect x="14" y="3" width="7" height="7" rx="1"/>
+          <rect x="3" y="14" width="7" height="7" rx="1"/>
+          <rect x="14" y="14" width="7" height="7" rx="1"/>
+
+        </svg>
+
+        Tableau de bord
+
+      </a>
+
+      <p class="section-label">GESTION</p>
+
+      <!-- =====================================
+           ADMIN
+           ===================================== -->
+
+      @if (role === 'Admin') {
+
+        <a
+          class="nav-link"
+          routerLink="/admin/conducteurs"
+          routerLinkActive="active"
+          (click)="menuOpen.set(false)">
+
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            aria-hidden="true">
+
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M2 21v-3a7 7 0 0 1 14 0v3"/>
+            <path d="M17 4a4 4 0 0 1 0 8"/>
+            <path d="M22 21v-3a6 6 0 0 0-4-6"/>
+
+          </svg>
+
+          Conducteurs
+
+        </a>
+
+        <a
+          class="nav-link"
+          routerLink="/admin/vehicules"
+          routerLinkActive="active"
+          (click)="menuOpen.set(false)">
+
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            aria-hidden="true">
+
+            <path d="m5 11 2-6h10l2 6"/>
+            <rect x="3" y="11" width="18" height="8" rx="2"/>
+            <path d="M5 19v2M19 19v2M7 15h2m6 0h2"/>
+
+          </svg>
+
+          Véhicules
+
+        </a>
+
+        <a
+          class="nav-link"
+          routerLink="/admin/zones"
+          routerLinkActive="active"
+          (click)="menuOpen.set(false)">
+
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            aria-hidden="true">
+
+            <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/>
+            <circle cx="12" cy="10" r="3"/>
+
+          </svg>
+
+          Zones
+
+        </a>
+
+        <a
+          class="nav-link"
+          routerLink="/admin/tarifs"
+          routerLinkActive="active"
+          (click)="menuOpen.set(false)">
+
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            aria-hidden="true">
+
+            <rect x="4" y="2" width="16" height="20" rx="2"/>
+            <path d="M8 6h8M8 11h2m4 0h2M8 15h2m4 0h2M8 19h2m4 0h2"/>
+
+          </svg>
+
+          Tarifs
+
+        </a>
+
+        <a
+          class="nav-link"
+          routerLink="/admin/paiements"
+          routerLinkActive="active"
+          (click)="menuOpen.set(false)">
+
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            aria-hidden="true">
+
+            <rect x="2" y="5" width="20" height="14" rx="3"/>
+            <path d="M2 10h20M6 15h4"/>
+
+          </svg>
+
+          Paiements
+
+        </a>
+
+      } @else if (role === 'Passager') {
+
+        <!-- =====================================
+             PASSAGER
+             ===================================== -->
+
+        <a
+          class="nav-link"
+          routerLink="/passager/nouvelle-course"
+          routerLinkActive="active"
+          (click)="menuOpen.set(false)">
+
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            aria-hidden="true">
+
+            <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/>
+            <circle cx="12" cy="10" r="3"/>
+
+          </svg>
+
+          Nouvelle course
+
+        </a>
+
+        <a
+          class="nav-link"
+          routerLink="/passager/historique"
+          routerLinkActive="active"
+          (click)="menuOpen.set(false)">
+
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            aria-hidden="true">
+
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 7v5l4 3"/>
+
+          </svg>
+
+          Historique et suivi
+
+        </a>
+
+        <a
+          class="nav-link"
+          routerLink="/passager/paiements"
+          routerLinkActive="active"
+          (click)="menuOpen.set(false)">
+
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            aria-hidden="true">
+
+            <rect x="2" y="5" width="20" height="14" rx="3"/>
+            <path d="M2 10h20M6 15h4"/>
+
+          </svg>
+
+          Mes paiements
+
+        </a>
+
+      } @else if (role === 'Conducteur') {
+
+        <!-- =====================================
+             CONDUCTEUR
+             ===================================== -->
+
+        <a
+          class="nav-link"
+          routerLink="/conducteur/disponibilite"
+          routerLinkActive="active"
+          (click)="menuOpen.set(false)">
+
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            aria-hidden="true">
+
+            <rect x="2" y="6" width="20" height="12" rx="6"/>
+            <circle cx="16" cy="12" r="3"/>
+
+          </svg>
+
+          Disponibilité
+
+        </a>
+
+        <a
+          class="nav-link"
+          routerLink="/conducteur/missions"
+          routerLinkActive="active"
+          (click)="menuOpen.set(false)">
+
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            aria-hidden="true">
+
+            <circle cx="6" cy="18" r="3"/>
+            <circle cx="18" cy="6" r="3"/>
+
+            <path d="M9 18h5a4 4 0 0 0 0-8h-4a2 2 0 0 1 0-4h5"/>
+
+          </svg>
+
+          Missions et historique
+
+        </a>
+
+      }
+
+    </nav>
+
+    <!-- Deconnexion -->
+
+    <div class="sidebar-footer">
+
+      <button
+        type="button"
+        (click)="logout()">
+
+        ↪ Se déconnecter
+
+      </button>
+
+      <small>UrbanRide © 2026</small>
+
+    </div>
+
+  </aside>
+
+  <!-- =====================================
+       WORKSPACE
+       ===================================== -->
+
+  <div class="workspace">
+
+    <header class="topbar">
+
+      <div class="topbar-left">
+
+        <button
+          type="button"
+          class="menu-toggle"
+          (click)="toggleMenu()"
+          [attr.aria-expanded]="menuOpen()"
+          aria-label="Ouvrir ou fermer le menu">
+
+          ☰
+
+        </button>
+
+        <span class="crumb">
+
+          UrbanRide / <strong>{{ role }}</strong>
+
+        </span>
+
+      </div>
+
+      @if (auth.session(); as user) {
+
+        <div class="identity">
+
+          <span class="avatar">
+
+            {{ user.prenom.slice(0, 1) }}
+            {{ user.nom.slice(0, 1) }}
+
+          </span>
+
+          <div class="identity-text">
+
+            <strong>
+
+              {{ user.prenom }} {{ user.nom }}
+
+            </strong>
+
+            <small>{{ user.email }}</small>
+
+          </div>
+
+          <span class="role-label">
+
+            {{ role }}
+
+          </span>
+
+        </div>
+
+      }
+
+    </header>
+
+    <!-- Affichage des pages enfants -->
+
+    <main class="content">
+
+      <router-outlet></router-outlet>
+
+    </main>
+
+    <footer class="workspace-footer">
+
+      UrbanRide · Plateforme de covoiturage urbain
+
+    </footer>
+
+  </div>
+
+</div>

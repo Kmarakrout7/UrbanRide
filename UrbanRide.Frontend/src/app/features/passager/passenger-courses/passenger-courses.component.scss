@@ -1,0 +1,213 @@
+
+@use "../../admin/driver-management/driver-management.component";
+
+.booking-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 24px;
+}
+
+.booking-card {
+  padding: 26px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+
+  h2 {
+    font-size: 19px;
+    margin-bottom: 24px;
+    font-weight: 700;
+  }
+}
+
+fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+  display: grid;
+  gap: 20px;
+}
+
+.estimate-button,
+.booking-button {
+  width: 100%;
+}
+
+.estimate-card {
+  display: grid;
+  gap: 10px;
+  padding: 24px;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  border-radius: 12px;
+
+  span {
+    color: #047857;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  strong {
+    color: #065f46;
+    font-size: 32px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+
+  small {
+    color: #047857;
+    font-size: 11px;
+  }
+}
+
+.instructions {
+  display: grid;
+  gap: 22px;
+
+  h2 {
+    margin-bottom: 0;
+  }
+}
+
+.instruction {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+
+  > span {
+    display: grid;
+    place-items: center;
+    width: 35px;
+    height: 35px;
+    flex-shrink: 0;
+    background: #d1fae5;
+    color: #047857;
+    border-radius: 50%;
+    font-weight: 700;
+  }
+
+  strong {
+    font-size: 13px;
+  }
+
+  p {
+    margin-top: 6px;
+    font-size: 12px;
+    line-height: 1.7;
+    color: #64748b;
+  }
+}
+
+.info-banner {
+  padding: 15px 18px;
+  border: 1px solid #bfdbfe;
+  border-radius: 10px;
+  background: #eff6ff;
+  color: #1e40af;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.trip-cell {
+  min-width: 180px;
+  max-width: 280px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+
+  strong,
+  small {
+    display: block;
+  }
+
+  small {
+    margin-top: 5px;
+    color: #64748b;
+  }
+}
+
+.money-cell {
+  color: #047857;
+  font-weight: 700;
+}
+
+.course-status {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.pending {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.accepted {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.running {
+  background: #ede9fe;
+  color: #6d28d9;
+}
+
+.completed {
+  background: #d1fae5;
+  color: #047857;
+}
+
+.cancelled {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.payment-modal {
+  max-width: 480px;
+}
+
+.payment-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-top: 24px;
+  font-size: 13px;
+
+  dt {
+    color: #64748b;
+  }
+
+  dd {
+    margin: 0;
+    text-align: right;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+}
+
+a.primary-button {
+  display: inline-block;
+  text-decoration: none;
+  text-align: center;
+}
+
+@media (max-width: 1100px) {
+
+  .booking-grid {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+@media (max-width: 650px) {
+
+  .booking-card {
+    padding: 18px;
+  }
+
+}

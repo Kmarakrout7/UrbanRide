@@ -1,0 +1,53 @@
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Visual Studio Code
+.vscode/
+
+# .NET
+**/bin/
+**/obj/
+**/TestResults/
+**/publish/
+
+# Angular
+**/node_modules/
+**/dist/
+**/.angular/
+**/coverage/
+
+# Logs
+*.log
+logs/
+
+# Configuration sensible
+.env
+.env.*
+!.env.example
+**/secrets.json
+**/appsettings.Local.json
+
+# Certificats
+*.pfx
+*.pem
+*.key
+
+# SQL Server
+*.mdf
+*.ldf
+*.bak
+
+# Archives et sauvegardes
+*.zip
+*.rar
+*.7z
+*.backup
+
+# System
+.DS_Store
+Thumbs.db

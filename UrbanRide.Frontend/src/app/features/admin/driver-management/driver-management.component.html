@@ -1,0 +1,678 @@
+
+<section class="management-page">
+
+  <!-- En-tete -->
+
+  <header class="page-header">
+
+    <div>
+
+      <span class="eyebrow">
+        ADMINISTRATION / DRIVER SERVICE
+      </span>
+
+      <h1>{{ titre }}</h1>
+
+      <p>
+        Consultez et gérez les informations
+        enregistrées dans UrbanRide.
+      </p>
+
+    </div>
+
+    <button
+      type="button"
+      class="primary-button"
+      [disabled]="loading() || saving()"
+      (click)="ajouter()">
+
+      <span>+</span>
+
+      {{ isConducteur
+        ? 'Ajouter un conducteur'
+        : 'Ajouter un véhicule' }}
+
+    </button>
+
+  </header>
+
+  <!-- Indicateur -->
+
+  <div class="summary-card">
+
+    <div class="summary-icon">
+      {{ isConducteur ? '👤' : '🚘' }}
+    </div>
+
+    <div>
+
+      <p>
+        {{ isConducteur
+          ? 'Nombre total de conducteurs'
+          : 'Nombre total de véhicules' }}
+      </p>
+
+      <strong>
+        {{ loading() ? '—' : total() }}
+      </strong>
+
+    </div>
+
+  </div>
+
+  <!-- Messages -->
+
+  @if (successMessage()) {
+
+    <div class="alert success" role="status">
+
+      ✓ {{ successMessage() }}
+
+    </div>
+
+  }
+
+  @if (errorMessage() && !formVisible()) {
+
+    <div class="alert error" role="alert">
+
+      {{ errorMessage() }}
+
+    </div>
+
+  }
+
+  <!-- Tableau -->
+
+  <div class="table-card">
+
+    <div class="table-header">
+
+      <div>
+
+        <h2>
+          {{ isConducteur
+            ? 'Liste des conducteurs'
+            : 'Liste des véhicules' }}
+        </h2>
+
+        <p>{{ total() }} résultat(s)</p>
+
+      </div>
+
+      <button
+        type="button"
+        class="secondary-button"
+        [disabled]="loading() || saving()"
+        (click)="charger()">
+
+        Actualiser
+
+      </button>
+
+    </div>
+
+    @if (loading()) {
+
+      <div class="empty-state">
+
+        <span class="spinner"></span>
+
+        Chargement des données...
+
+      </div>
+
+    } @else if (!lignes().length) {
+
+      <div class="empty-state">
+
+        <h3>
+          {{ errorMessage()
+            ? 'Impossible de charger la liste'
+            : 'Aucun élément trouvé' }}
+        </h3>
+
+        <p>
+          {{ errorMessage()
+            ? 'Vérifiez le Backend puis actualisez.'
+            : 'Utilisez le bouton Ajouter pour commencer.' }}
+        </p>
+
+      </div>
+
+    } @else {
+
+      <div class="table-scroll">
+
+        <table>
+
+          <thead>
+
+            <tr>
+
+              <th>ID</th>
+
+              @for (champ of champs; track champ.key) {
+
+                @if (champ.key !== 'utilisateurId') {
+
+                  <th>{{ champ.label }}</th>
+
+                }
+
+              }
+
+              @if (isConducteur) {
+
+                <th>Disponibilité</th>
+
+              }
+
+              <th>Actions</th>
+
+            </tr>
+
+          </thead>
+
+          <tbody>
+
+            @for (ligne of lignes(); track ligne.id) {
+
+              <tr>
+
+                <td class="id-cell">
+                  #{{ ligne.id }}
+                </td>
+
+                @for (champ of champs; track champ.key) {
+
+                  @if (champ.key !== 'utilisateurId') {
+
+                    <td>
+
+                      @if (champ.key === 'conducteurId') {
+
+                        {{ nomConducteur(
+                          ligne.values[champ.key]
+                        ) }}
+
+                      } @else {
+
+                        {{ ligne.values[champ.key] }}
+
+                      }
+
+                    </td>
+
+                  }
+
+                }
+
+                @if (isConducteur) {
+
+                  <td>
+
+                    <span
+                      class="status"
+                      [class.available]="ligne.disponible"
+                      [class.unavailable]="!ligne.disponible">
+
+                      {{ ligne.disponible
+                        ? 'Disponible'
+                        : 'Indisponible' }}
+
+                    </span>
+
+                  </td>
+
+                }
+
+                <td>
+
+                  <div class="table-actions">
+
+                    <button
+                      type="button"
+                      class="edit-button"
+                      [disabled]="saving()"
+                      (click)="modifier(ligne)">
+
+                      Modifier
+
+                    </button>
+
+                    <button
+                      type="button"
+                      class="delete-button"
+                      [disabled]="saving()"
+                      (click)="demanderSuppression(ligne.id)">
+
+                      Supprimer
+
+                    </button>
+
+                  </div>
+
+                </td>
+
+              </tr>
+
+            }
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    }
+
+    <!-- Pagination -->
+
+    <div class="pagination">
+
+      <span>
+
+        {{ total() === 0
+          ? 0
+          : (page() - 1) * pageSize + 1 }}
+
+        –
+
+        {{ (page() - 1) * pageSize + lignes().length }}
+
+        sur {{ total() }}
+
+      </span>
+
+      <div class="pagination-actions">
+
+        <button
+          type="button"
+          class="secondary-button"
+          [disabled]="page() <= 1 || loading() || saving()"
+          (click)="changerPage(page() - 1)">
+
+          Précédent
+
+        </button>
+
+        <strong>
+          {{ page() }} / {{ totalPages() || 1 }}
+        </strong>
+
+        <button
+          type="button"
+          class="secondary-button"
+          [disabled]="
+            page() >= totalPages()
+            || loading()
+            || saving()
+          "
+          (click)="changerPage(page() + 1)">
+
+          Suivant
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ========================================== -->
+<!-- FORMULAIRE D'AJOUT ET DE MODIFICATION -->
+<!-- ========================================== -->
+
+@if (formVisible()) {
+
+  <div class="modal-overlay">
+
+    <section
+      class="modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="form-title">
+
+      <header class="modal-header">
+
+        <div>
+
+          <h2 id="form-title">
+
+            {{ editId() === null
+              ? 'Nouvel enregistrement'
+              : 'Modifier #' + editId() }}
+
+          </h2>
+
+          <p>
+            {{ isConducteur
+              ? 'Informations du conducteur'
+              : 'Informations du véhicule' }}
+          </p>
+
+        </div>
+
+        <button
+          type="button"
+          class="close-button"
+          aria-label="Fermer"
+          [disabled]="saving()"
+          (click)="fermerFormulaire()">
+
+          ×
+
+        </button>
+
+      </header>
+
+      <!-- Erreur de chargement des conducteurs -->
+
+      @if (!isConducteur && driversError()) {
+
+        <div class="alert error">
+
+          {{ driversError() }}
+
+          <button
+            type="button"
+            (click)="chargerConducteurs()">
+
+            Réessayer
+
+          </button>
+
+        </div>
+
+      }
+
+      <form
+        [formGroup]="form"
+        (ngSubmit)="enregistrer()"
+        novalidate>
+
+        <!-- Information en mode modification -->
+
+        @if (isConducteur && editId() !== null) {
+
+          <p class="hint">
+
+            Modification du profil uniquement.
+            Le compte de connexion reste inchangé.
+
+          </p>
+
+        }
+
+        <div class="form-grid">
+
+          @for (champ of champsFormulaire; track champ.key) {
+
+            <div
+              class="form-group"
+              [class.full-width]="
+                champ.key === 'email'
+                || champ.key === 'password'
+              ">
+
+              <label [for]="champ.key">
+                {{ champ.label }} *
+              </label>
+
+              <!-- Liste deroulante des conducteurs -->
+
+              @if (champ.select) {
+
+                <select
+                  [id]="champ.key"
+                  [formControlName]="champ.key">
+
+                  <option value="">
+
+                    {{ driversLoading()
+                      ? 'Chargement...'
+                      : 'Sélectionner un conducteur' }}
+
+                  </option>
+
+                  @for (
+                    conducteur of conducteurs();
+                    track conducteur.conducteurId
+                  ) {
+
+                    <option [value]="conducteur.conducteurId">
+
+                      {{ conducteur.prenom }}
+                      {{ conducteur.nom }}
+                      (#{{ conducteur.conducteurId }})
+
+                    </option>
+
+                  }
+
+                </select>
+
+                @if (
+                  !driversLoading()
+                  && !driversError()
+                  && !conducteurs().length
+                ) {
+
+                  <small class="field-error">
+                    Ajoutez d'abord un conducteur.
+                  </small>
+
+                }
+
+              } @else {
+
+                <!-- Champs texte, email et mot de passe -->
+
+                <input
+                  [type]="champ.type ?? 'text'"
+                  [id]="champ.key"
+                  [formControlName]="champ.key"
+
+                  [attr.autocomplete]="
+                    champ.key === 'password'
+                      ? 'new-password'
+                      : (
+                          champ.key === 'email'
+                            ? 'email'
+                            : null
+                        )
+                  "
+
+                  [attr.maxlength]="champ.maxLength ?? null"
+
+                  [attr.minlength]="champ.minLength ?? null"
+
+                  [attr.inputmode]="
+                    champ.min !== undefined
+                      ? 'numeric'
+                      : 'text'
+                  "
+
+                  [placeholder]="champ.label">
+
+              }
+
+              <!-- Aide mot de passe -->
+
+              @if (champ.key === 'password') {
+
+                <small class="hint">
+
+                  Au moins 8 caractères.
+                  Utilisez une majuscule, une minuscule,
+                  un chiffre et un caractère spécial.
+
+                  Communiquez ce mot de passe
+                  au conducteur de manière privée.
+
+                </small>
+
+              }
+
+              <!-- Messages de validation -->
+
+              @if (
+                form.get(champ.key)?.touched
+                && form.get(champ.key)?.invalid
+              ) {
+
+                <small class="field-error">
+
+                  Champ obligatoire ou valeur invalide.
+
+                  @if (champ.minLength) {
+
+                    Minimum {{ champ.minLength }}
+                    caractères.
+
+                  }
+
+                  @if (champ.maxLength) {
+
+                    Maximum {{ champ.maxLength }}
+                    caractères.
+
+                  }
+
+                  @if (champ.min !== undefined) {
+
+                    Valeur entière de {{ champ.min }}
+                    à {{ champ.max }}.
+
+                  }
+
+                </small>
+
+              }
+
+            </div>
+
+          }
+
+        </div>
+
+        <!-- Erreur Backend -->
+
+        @if (errorMessage()) {
+
+          <div class="alert error" role="alert">
+
+            {{ errorMessage() }}
+
+          </div>
+
+        }
+
+        <!-- Boutons du formulaire -->
+
+        <footer class="modal-footer">
+
+          <button
+            type="button"
+            class="secondary-button"
+            [disabled]="saving()"
+            (click)="fermerFormulaire()">
+
+            Annuler
+
+          </button>
+
+          <button
+            type="submit"
+            class="primary-button"
+            [disabled]="
+              saving()
+              || (!isConducteur && (
+                driversLoading()
+                || driversError()
+                || !conducteurs().length
+              ))
+            ">
+
+            {{ saving()
+              ? 'Enregistrement...'
+              : 'Enregistrer' }}
+
+          </button>
+
+        </footer>
+
+      </form>
+
+    </section>
+
+  </div>
+
+}
+
+<!-- ========================================== -->
+<!-- CONFIRMATION DE SUPPRESSION -->
+<!-- ========================================== -->
+
+@if (deleteId() !== null) {
+
+  <div class="modal-overlay">
+
+    <section
+      class="modal confirmation-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="delete-title">
+
+      <div class="warning-icon">!</div>
+
+      <h2 id="delete-title">
+
+        Confirmer la suppression
+
+      </h2>
+
+      <p>
+
+        Voulez-vous supprimer
+        l'enregistrement #{{ deleteId() }} ?
+
+        Cette action est définitive.
+
+      </p>
+
+      <footer class="modal-footer">
+
+        <button
+          type="button"
+          class="secondary-button"
+          [disabled]="saving()"
+          (click)="annulerSuppression()">
+
+          Annuler
+
+        </button>
+
+        <button
+          type="button"
+          class="danger-button"
+          [disabled]="saving()"
+          (click)="confirmerSuppression()">
+
+          {{ saving()
+            ? 'Suppression...'
+            : 'Supprimer' }}
+
+        </button>
+
+      </footer>
+
+    </section>
+
+  </div>
+
+}

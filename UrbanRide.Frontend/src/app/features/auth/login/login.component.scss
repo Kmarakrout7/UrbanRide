@@ -1,0 +1,527 @@
+
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+// ==========================================
+// 1. Structure generale
+// ==========================================
+
+.login-page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 46% 54%;
+  background: var(--surface);
+}
+
+// ==========================================
+// 2. Partie gauche
+// ==========================================
+
+.brand-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 48px;
+  overflow: hidden;
+  padding: 44px 56px;
+
+  background:
+    radial-gradient(
+      ellipse at top right,
+      rgba(5, 150, 105, 0.2),
+      transparent 55%
+    ),
+    var(--secondary);
+
+  color: white;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  img {
+    width: 45px;
+    height: 45px;
+  }
+
+  > span {
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: -1px;
+  }
+}
+
+.brand-accent {
+  color: #34d399;
+}
+
+.brand-content {
+  width: 100%;
+  max-width: 480px;
+  margin: auto 0;
+}
+
+.eyebrow {
+  display: inline-block;
+  color: #6ee7b7;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.brand-content h1 {
+  margin-top: 20px;
+  font-size: clamp(36px, 4vw, 62px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -2px;
+
+  span {
+    color: #34d399;
+  }
+}
+
+.brand-description {
+  max-width: 420px;
+  margin-top: 24px;
+  font-size: 15px;
+  line-height: 1.8;
+  color: #cbd5e1;
+}
+
+.map-illustration {
+  margin-top: 30px;
+  max-width: 420px;
+  padding: 8px;
+  border: 1px solid #334155;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.03);
+
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}
+
+.benefits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 20px;
+  margin-top: 30px;
+}
+
+.benefit {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #cbd5e1;
+}
+
+.benefit-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: rgba(16, 185, 129, 0.15);
+  color: #34d399;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.brand-footer {
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+// ==========================================
+// 3. Partie droite
+// ==========================================
+
+.form-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px;
+  background: var(--surface);
+}
+
+.form-container {
+  width: 100%;
+  max-width: 420px;
+}
+
+.mobile-brand {
+  display: none;
+}
+
+.security-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  background: var(--primary-light);
+  color: var(--primary-dark);
+  border-radius: 30px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+}
+
+.security-dot {
+  width: 7px;
+  height: 7px;
+  background: var(--primary);
+  border-radius: 50%;
+}
+
+.form-header {
+  margin-top: 22px;
+
+  h2 {
+    font-size: 38px;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    color: var(--text-primary);
+    line-height: 1.2;
+  }
+
+  p {
+    margin-top: 14px;
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.8;
+  }
+}
+
+// ==========================================
+// 4. Formulaire
+// ==========================================
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-top: 34px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+
+  label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+}
+
+.input-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 54px;
+  padding: 0 15px;
+
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  background: var(--background);
+  transition: var(--transition);
+
+  > svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    color: var(--text-muted);
+  }
+
+  &:focus-within {
+    border-color: var(--primary);
+    background: white;
+
+    box-shadow:
+      0 0 0 4px rgba(5, 150, 105, 0.1);
+
+    > svg {
+      color: var(--primary);
+    }
+  }
+
+  &.invalid {
+    border-color: var(--danger);
+  }
+
+  input {
+    width: 100%;
+    min-width: 0;
+    padding: 15px 0;
+    border: none;
+    outline: none;
+    box-shadow: none;
+    background: transparent;
+    font-size: 14px;
+    color: var(--text-primary);
+
+    &::placeholder {
+      color: #94a3b8;
+    }
+  }
+}
+
+.password-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  padding: 5px;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--text-muted);
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  &:hover {
+    color: var(--primary);
+    background: var(--primary-light);
+  }
+}
+
+.field-error {
+  font-size: 12px;
+  color: var(--danger);
+}
+
+// ==========================================
+// 5. Messages d'erreur
+// ==========================================
+
+.error-alert {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid #fecaca;
+  border-radius: 10px;
+  background: #fef2f2;
+  color: #b91c1c;
+  font-size: 13px;
+}
+
+.error-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #fee2e2;
+  font-weight: 800;
+}
+
+// ==========================================
+// 6. Bouton principal
+// ==========================================
+
+.submit-button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 54px;
+
+  border: none;
+  border-radius: 10px;
+
+  background: var(--primary-dark);
+  color: white;
+
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 5px 15px rgba(5, 150, 105, 0.2);
+
+  transition: var(--transition);
+
+  svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  &:hover:not(:disabled) {
+    background: #065f46;
+    transform: translateY(-1px);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.7;
+  }
+}
+
+.spinner {
+  width: 19px;
+  height: 19px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// ==========================================
+// 7. Pied de formulaire
+// ==========================================
+
+.form-divider {
+  height: 1px;
+  margin-top: 30px;
+  background: var(--border-color);
+}
+
+.register-text {
+  margin-top: 25px;
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 13px;
+
+  span {
+    display: block;
+    margin-top: 5px;
+    color: var(--primary-dark);
+    font-weight: 600;
+  }
+}
+
+.form-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 35px;
+  color: var(--text-muted);
+  font-size: 11px;
+
+  svg {
+    width: 15px;
+    height: 15px;
+    color: var(--primary);
+  }
+}
+
+// ==========================================
+// 8. Responsive design
+// ==========================================
+
+@media (max-width: 1100px) {
+
+  .brand-panel {
+    padding: 36px;
+  }
+
+  .form-panel {
+    padding: 36px;
+  }
+
+}
+
+@media (max-width: 850px) {
+
+  .login-page {
+    grid-template-columns: 1fr;
+    background: var(--background);
+  }
+
+  .brand-panel {
+    display: none;
+  }
+
+  .form-panel {
+    min-height: 100vh;
+    background: var(--background);
+    padding: 32px 20px;
+  }
+
+  .form-container {
+    max-width: 480px;
+    padding: 36px 28px;
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    background: white;
+    box-shadow: var(--shadow-md);
+  }
+
+  .mobile-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 30px;
+
+    img {
+      width: 40px;
+      height: 40px;
+    }
+
+    strong {
+      font-size: 25px;
+      letter-spacing: -1px;
+      color: var(--text-primary);
+    }
+  }
+
+}
+
+@media (max-width: 420px) {
+
+  .form-container {
+    padding: 26px 20px;
+  }
+
+  .form-header h2 {
+    font-size: 32px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .submit-button,
+  .input-wrapper {
+    transition: none;
+  }
+
+}
+.register-text a {
+  display: inline-block;
+  margin-left: 5px;
+  color: var(--primary-dark);
+  font-weight: 700;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}

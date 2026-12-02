@@ -1,0 +1,484 @@
+
+<main class="login-page">
+
+  <!-- Partie gauche -->
+
+  <section class="brand-panel">
+
+    <div class="brand">
+
+      <img
+        src="images/urbanride-logo.svg"
+        alt="Logo UrbanRide">
+
+      <span>
+        Urban<span class="brand-accent">Ride</span>
+      </span>
+
+    </div>
+
+    <div class="brand-content">
+
+      <span class="eyebrow">
+        REJOIGNEZ URBANRIDE
+      </span>
+
+      <h1>
+        Votre prochain<br>
+        trajet commence<br>
+        <span>ici.</span>
+      </h1>
+
+      <p class="brand-description">
+        Créez votre compte et profitez d'une
+        expérience de mobilité urbaine simple,
+        moderne et sécurisée.
+      </p>
+
+      <div class="map-illustration">
+
+        <svg
+          viewBox="0 0 400 240"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true">
+
+          <defs>
+            <pattern
+              id="register-grid"
+              width="70"
+              height="60"
+              patternUnits="userSpaceOnUse">
+
+              <rect
+                x="7"
+                y="7"
+                width="56"
+                height="46"
+                rx="6"
+                fill="#263449"/>
+
+            </pattern>
+          </defs>
+
+          <rect
+            width="400"
+            height="240"
+            rx="20"
+            fill="#1e293b"/>
+
+          <rect
+            width="400"
+            height="240"
+            rx="20"
+            fill="url(#register-grid)"/>
+
+          <path
+            d="M45 190 H140 V120 H280 V50 H350"
+            fill="none"
+            stroke="#34d399"
+            stroke-width="5"
+            stroke-linecap="round"
+            stroke-linejoin="round"/>
+
+          <circle
+            cx="45"
+            cy="190"
+            r="13"
+            fill="#059669"
+            stroke="#a7f3d0"
+            stroke-width="3"/>
+
+          <circle
+            cx="350"
+            cy="50"
+            r="13"
+            fill="#059669"
+            stroke="#a7f3d0"
+            stroke-width="3"/>
+
+          <g transform="translate(210 120)">
+
+            <rect
+              x="-24"
+              y="-12"
+              width="48"
+              height="24"
+              rx="9"
+              fill="#f8fafc"/>
+
+            <rect
+              x="-11"
+              y="-9"
+              width="22"
+              height="18"
+              rx="4"
+              fill="#64748b"/>
+
+          </g>
+
+        </svg>
+
+      </div>
+
+      <div class="benefits">
+
+        <div class="benefit">
+          <span class="benefit-icon">✓</span>
+          Estimation du prix
+        </div>
+
+        <div class="benefit">
+          <span class="benefit-icon">✓</span>
+          Demande de course
+        </div>
+
+        <div class="benefit">
+          <span class="benefit-icon">✓</span>
+          Historique des trajets
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="brand-footer">
+      © 2026 UrbanRide. Tous droits réservés.
+    </div>
+
+  </section>
+
+  <!-- Partie droite -->
+
+  <section class="form-panel">
+
+    <div class="form-container register-container">
+
+      <div class="mobile-brand">
+
+        <img
+          src="images/urbanride-logo.svg"
+          alt="UrbanRide">
+
+        <strong>UrbanRide</strong>
+
+      </div>
+
+      @if (success()) {
+
+        <div class="success-screen" role="status">
+
+          <div class="success-icon">✓</div>
+
+          <h2>Compte créé avec succès !</h2>
+
+          <p>
+            Votre compte passager UrbanRide est prêt.
+            Vous pouvez maintenant vous connecter.
+          </p>
+
+          <a
+            routerLink="/login"
+            class="submit-button">
+
+            Se connecter
+
+          </a>
+
+        </div>
+
+      } @else {
+
+        <div class="security-label">
+          <span class="security-dot"></span>
+          NOUVEAU PASSAGER
+        </div>
+
+        <header class="form-header">
+
+          <h2>Créer votre compte</h2>
+
+          <p>
+            Rejoignez UrbanRide et simplifiez
+            vos déplacements.
+          </p>
+
+        </header>
+
+        <form
+          [formGroup]="registerForm"
+          (ngSubmit)="register()"
+          novalidate>
+
+          <div class="name-grid">
+
+            <!-- Prenom -->
+
+            <div class="form-group">
+
+              <label for="prenom">Prénom</label>
+
+              <div
+                class="input-wrapper"
+                [class.invalid]="
+                  registerForm.controls.prenom.touched
+                  && registerForm.controls.prenom.invalid
+                ">
+
+                <input
+                  id="prenom"
+                  type="text"
+                  formControlName="prenom"
+                  maxlength="50"
+                  placeholder="Votre prénom"
+                  autocomplete="given-name">
+
+              </div>
+
+              @if (
+                registerForm.controls.prenom.touched
+                && registerForm.controls.prenom.invalid
+              ) {
+                <small class="field-error">
+                  Prénom obligatoire.
+                </small>
+              }
+
+            </div>
+
+            <!-- Nom -->
+
+            <div class="form-group">
+
+              <label for="nom">Nom</label>
+
+              <div
+                class="input-wrapper"
+                [class.invalid]="
+                  registerForm.controls.nom.touched
+                  && registerForm.controls.nom.invalid
+                ">
+
+                <input
+                  id="nom"
+                  type="text"
+                  formControlName="nom"
+                  maxlength="50"
+                  placeholder="Votre nom"
+                  autocomplete="family-name">
+
+              </div>
+
+              @if (
+                registerForm.controls.nom.touched
+                && registerForm.controls.nom.invalid
+              ) {
+                <small class="field-error">
+                  Nom obligatoire.
+                </small>
+              }
+
+            </div>
+
+          </div>
+
+          <!-- Email -->
+
+          <div class="form-group">
+
+            <label for="email">Adresse email</label>
+
+            <div
+              class="input-wrapper"
+              [class.invalid]="
+                registerForm.controls.email.touched
+                && registerForm.controls.email.invalid
+              ">
+
+              <input
+                id="email"
+                type="email"
+                formControlName="email"
+                placeholder="Votre adresse email"
+                autocomplete="email">
+
+            </div>
+
+            @if (
+              registerForm.controls.email.touched
+              && registerForm.controls.email.invalid
+            ) {
+              <small class="field-error">
+                Veuillez saisir un email valide.
+              </small>
+            }
+
+          </div>
+
+          <!-- Mot de passe -->
+
+          <div class="form-group">
+
+            <label for="password">
+              Mot de passe
+            </label>
+
+            <div
+              class="input-wrapper"
+              [class.invalid]="
+                registerForm.controls.password.touched
+                && registerForm.controls.password.invalid
+              ">
+
+              <input
+                id="password"
+                [type]="passwordVisible()
+                  ? 'text'
+                  : 'password'"
+                formControlName="password"
+                placeholder="Votre mot de passe"
+                autocomplete="new-password">
+
+              <button
+                type="button"
+                class="password-toggle text-toggle"
+                (click)="togglePassword()"
+                [attr.aria-label]="passwordVisible()
+                  ? 'Masquer le mot de passe'
+                  : 'Afficher le mot de passe'">
+
+                {{ passwordVisible()
+                  ? 'Masquer'
+                  : 'Afficher' }}
+
+              </button>
+
+            </div>
+
+            <small class="password-hint">
+              Minimum 8 caractères, une majuscule,
+              une minuscule, un chiffre et un
+              caractère spécial.
+            </small>
+
+            @if (
+              registerForm.controls.password.touched
+              && registerForm.controls.password.invalid
+            ) {
+
+              <small class="field-error">
+                Le mot de passe ne respecte pas
+                les conditions requises.
+              </small>
+
+            }
+
+          </div>
+
+          <!-- Confirmation -->
+
+          <div class="form-group">
+
+            <label for="confirmPassword">
+              Confirmer le mot de passe
+            </label>
+
+            <div
+              class="input-wrapper"
+              [class.invalid]="
+                registerForm.controls.confirmPassword.touched
+                && (
+                  registerForm.controls.confirmPassword.invalid
+                  || registerForm.hasError('passwordMismatch')
+                )
+              ">
+
+              <input
+                id="confirmPassword"
+                [type]="passwordVisible()
+                  ? 'text'
+                  : 'password'"
+                formControlName="confirmPassword"
+                placeholder="Confirmez votre mot de passe"
+                autocomplete="new-password">
+
+            </div>
+
+            @if (
+              registerForm.controls.confirmPassword.touched
+              && registerForm.controls.confirmPassword.invalid
+            ) {
+
+              <small class="field-error">
+                La confirmation est obligatoire.
+              </small>
+
+            } @else if (
+              registerForm.controls.confirmPassword.touched
+              && registerForm.hasError('passwordMismatch')
+            ) {
+
+              <small class="field-error">
+                Les mots de passe ne correspondent pas.
+              </small>
+
+            }
+
+          </div>
+
+          <!-- Erreurs -->
+
+          @if (errorMessage()) {
+
+            <div class="error-alert" role="alert">
+
+              <span class="error-icon">!</span>
+
+              {{ errorMessage() }}
+
+            </div>
+
+          }
+
+          <!-- Bouton inscription -->
+
+          <button
+            type="submit"
+            class="submit-button"
+            [disabled]="loading()"
+            [attr.aria-busy]="loading()">
+
+            @if (loading()) {
+
+              <span class="spinner"></span>
+
+              Création en cours...
+
+            } @else {
+
+              Créer mon compte
+
+            }
+
+          </button>
+
+        </form>
+
+        <div class="form-divider"></div>
+
+        <p class="register-text">
+
+          Déjà inscrit ?
+
+          <a routerLink="/login">
+            Se connecter
+          </a>
+
+        </p>
+
+      }
+
+    </div>
+
+  </section>
+
+</main>

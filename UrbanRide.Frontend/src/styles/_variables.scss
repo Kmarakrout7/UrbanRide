@@ -1,0 +1,55 @@
+
+:root {
+  // Couleurs principales
+  --primary: #059669;
+  --primary-dark: #047857;
+  --primary-light: #d1fae5;
+
+  --secondary: #0f172a;
+  --secondary-light: #1e293b;
+
+  // Couleurs fonctionnelles
+  --success: #16a34a;
+  --warning: #d97706;
+  --danger: #dc2626;
+  --info: #2563eb;
+
+  // Arrière-plans
+  --background: #f8fafc;
+  --surface: #ffffff;
+
+  // Couleurs du texte
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+
+  // Bordures
+  --border-color: #e2e8f0;
+
+  // Dimensions
+  --sidebar-width: 260px;
+  --header-height: 72px;
+
+  // Espacements
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+
+  // Coins arrondis
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+
+  // Ombres
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 6px 24px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 15px 40px rgba(15, 23, 42, 0.12);
+
+  // Police
+  --font-family: "Segoe UI", Arial, sans-serif;
+
+  // Animations
+  --transition: 0.2s ease;
+}
